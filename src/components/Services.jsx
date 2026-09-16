@@ -137,7 +137,7 @@ export default function Services() {
 
               <div className="flex flex-wrap gap-4 mb-8">
                 <div className="h-10 px-3 bg-white flex items-center justify-center rounded-sm">
-                  <span className="text-black font-black text-[12px] tracking-tighter">Sr.Associate Software Engineer</span>
+                  <span className="text-black font-black text-[12px] tracking-tighter">Software Engineer</span>
                 </div>
               </div>
 
