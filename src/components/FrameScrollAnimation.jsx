@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion as Motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 const FrameScrollAnimation = ({ frameCount = 240 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
+  const renderRef = useRef(null);
   const images = useRef([]);
-  const [loaded, setLoaded] = useState(false);
-  const [loadingProgress, setLoadingProgress] = useState(0);
+  const [firstFrameReady, setFirstFrameReady] = useState(false);
+  const [frameLoadFailed, setFrameLoadFailed] = useState(false);
 
   // 1. Scroll Tracking
   const { scrollYProgress } = useScroll({
@@ -33,58 +34,97 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
 
   // Preloading Logic
   useEffect(() => {
-    let loadedCount = 0;
-    const preloadImages = () => {
-      for (let i = 1; i <= frameCount; i++) {
-        const img = new Image();
-        const frameNumber = String(i).padStart(3, "0");
-        const imgUrl = new URL(`../assets/image2/ezgif-frame-${frameNumber}.jpg`, import.meta.url).href;
-        img.src = imgUrl;
-        img.onload = () => {
-          loadedCount++;
-          setLoadingProgress(Math.floor((loadedCount / frameCount) * 100));
-          if (loadedCount === frameCount) {
-            setLoaded(true);
-          }
-        };
-        images.current.push(img);
-      }
+    let settledCount = 0;
+    let successfulCount = 0;
+    let remainingFramesStarted = false;
+
+    images.current = Array.from({ length: frameCount }, () => new Image());
+
+    const loadFrame = (index) => {
+      const img = images.current[index];
+      const frameNumber = String(index + 1).padStart(3, "0");
+
+      img.fetchPriority = index === 0 ? "high" : "low";
+      img.onload = () => {
+        settledCount += 1;
+        successfulCount += 1;
+        setFirstFrameReady(true);
+        renderRef.current?.();
+        if (index === 0) loadRemainingFrames();
+      };
+
+      img.onerror = () => {
+        settledCount += 1;
+        if (index === 0) loadRemainingFrames();
+        if (settledCount === frameCount && successfulCount === 0) {
+          setFrameLoadFailed(true);
+        }
+      };
+
+      img.src = new URL(`../assets/image2/ezgif-frame-${frameNumber}.jpg`, import.meta.url).href;
     };
-    preloadImages();
+
+    const loadRemainingFrames = () => {
+      if (remainingFramesStarted) return;
+      remainingFramesStarted = true;
+      for (let index = 1; index < frameCount; index += 1) loadFrame(index);
+    };
+
+    loadFrame(0);
+
+    return () => {
+      images.current.forEach((img) => {
+        img.onload = null;
+        img.onerror = null;
+      });
+    };
   }, [frameCount]);
 
   // Canvas Rendering
   useEffect(() => {
-    if (!loaded) return;
-
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     const render = () => {
-      const index = Math.round(frameIndex.get());
-      const img = images.current[index];
+      if (!canvasRef.current || !images.current.length) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      if (img && img.complete) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const frameIndexValue = Math.max(0, Math.min(Math.round(frameIndex.get()), frameCount - 1));
+      let img = images.current[frameIndexValue];
+      const isDrawable = (candidate) => candidate?.complete && candidate.naturalWidth > 0;
 
-        const canvasAspect = canvas.width / canvas.height;
-        const imgAspect = img.width / img.height;
-        let drawWidth, drawHeight, offsetX, offsetY;
-
-        if (canvasAspect > imgAspect) {
-          drawWidth = canvas.width;
-          drawHeight = canvas.width / imgAspect;
-          offsetX = 0;
-          offsetY = (canvas.height - drawHeight) / 2;
-        } else {
-          drawHeight = canvas.height;
-          drawWidth = canvas.height * imgAspect;
-          offsetX = (canvas.width - drawWidth) / 2;
-          offsetY = 0;
-        }
-
-        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      if (!isDrawable(img)) {
+        let closestDistance = Number.POSITIVE_INFINITY;
+        images.current.forEach((candidate, candidateIndex) => {
+          const distance = Math.abs(candidateIndex - frameIndexValue);
+          if (isDrawable(candidate) && distance < closestDistance) {
+            img = candidate;
+            closestDistance = distance;
+          }
+        });
       }
+
+      if (!isDrawable(img)) return;
+
+      const canvasAspect = canvas.width / canvas.height;
+      const imgAspect = img.width / img.height;
+      let drawWidth, drawHeight, offsetX, offsetY;
+
+      if (canvasAspect > imgAspect) {
+        drawWidth = canvas.width;
+        drawHeight = canvas.width / imgAspect;
+        offsetX = 0;
+        offsetY = (canvas.height - drawHeight) / 2;
+      } else {
+        drawHeight = canvas.height;
+        drawWidth = canvas.height * imgAspect;
+        offsetX = (canvas.width - drawWidth) / 2;
+        offsetY = 0;
+      }
+
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
     };
 
     const resizeCanvas = () => {
@@ -93,6 +133,7 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
       render();
     };
 
+    renderRef.current = render;
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
@@ -101,8 +142,9 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
     return () => {
       window.removeEventListener("resize", resizeCanvas);
       unsubscribe();
+      renderRef.current = null;
     };
-  }, [loaded, frameIndex]);
+  }, [frameCount, frameIndex]);
 
   // Final Scene Transitions
   const opacity = useTransform(smoothProgress, [0.85, 0.95], [1, 0]);
@@ -111,24 +153,31 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
   const textOverlayOpacity = useTransform(smoothProgress, [0.1, 0.3, 0.7, 0.9], [0, 1, 1, 0]);
 
   return (
-    <div ref={containerRef} className="relative h-[600vh] bg-[#020202]">
+    <div id="laptop-scene" ref={containerRef} className="relative h-[720vh] bg-[#020202]">
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center perspective-2000">
 
-        {!loaded && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#020202]">
+        {!firstFrameReady && !frameLoadFailed && (
+          <div role="status" className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#020202]">
             <div className="text-blue-500 font-mono text-[10px] uppercase tracking-[0.5em] mb-4">
-              Syncing Core Frames... {loadingProgress}%
+              Loading Laptop Frame...
             </div>
             <div className="w-1/4 h-[1px] bg-white/10 overflow-hidden">
-               <motion.div
-                 className="h-full bg-blue-500"
-                 style={{ width: `${loadingProgress}%` }}
+               <Motion.div
+                 className="h-full w-1/3 bg-blue-500"
+                 animate={{ x: ["-100%", "300%"] }}
+                 transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
                />
             </div>
           </div>
         )}
 
-        <motion.div
+        {frameLoadFailed && (
+          <div role="alert" className="absolute inset-0 z-50 flex items-center justify-center bg-[#020202] px-6 text-center font-mono text-xs text-red-300">
+            Laptop animation frames could not be loaded.
+          </div>
+        )}
+
+        <Motion.div
            style={{
              y,
              rotateX,
@@ -145,13 +194,13 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
             ref={canvasRef}
             className="w-full h-full object-cover"
           />
-        </motion.div>
+        </Motion.div>
 
         <div className="absolute inset-0 pointer-events-none bg-radial-vignette opacity-40" />
       </div>
 
       {/* Transitional Text Overlay */}
-      <motion.div
+      <Motion.div
         style={{ opacity: textOverlayOpacity }}
         className="absolute inset-x-0 top-[50%] -translate-y-1/2 flex flex-col items-center justify-center text-center pointer-events-none z-[60] px-6 max-w-4xl mx-auto"
       >
@@ -165,9 +214,9 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
         </h3>
 
         <p className="text-white/50 text-sm md:text-base font-mono uppercase tracking-[0.25em] mt-6">
-          Senior Software Engineer · Full Stack · Data & Distributed Systems
+          Senior Software Engineer | Agentic AI | Distributed Systems
         </p>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 };

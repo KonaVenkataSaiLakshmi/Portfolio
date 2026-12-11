@@ -3,7 +3,7 @@ export const initScrollEffects = () => {
     // 1. Reveal on Scroll (Intersection Observer)
     const overlayElements = document.querySelectorAll('h1, h2, h3, p, .card, section > div, .animate-reveal');
     
-    const revealCallback = (entries, observer) => {
+    const revealCallback = (entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
@@ -24,19 +24,10 @@ export const initScrollEffects = () => {
     });
 
     // 2. Parallax & Smooth Zoom Logic (RAF)
-    let lastScrollY = window.scrollY;
     let ticking = false;
 
     const updateScrollEffects = () => {
         const scrollY = window.scrollY;
-        
-        // Hero Zoom (Subtle 1.0 -> 1.1)
-        const heroContainer = document.querySelector('#hero-container') || document.querySelector('section:first-of-type');
-        if (heroContainer) {
-            const scrollFactor = Math.min(scrollY / 1000, 1);
-            const scale = 1 + (scrollFactor * 0.1);
-            heroContainer.style.transform = `scale(${scale})`;
-        }
 
         // Layered Parallax for Backgrounds
         const parallaxBgs = document.querySelectorAll('.parallax-bg');
@@ -46,7 +37,6 @@ export const initScrollEffects = () => {
             bg.style.transform = `translateY(${yPos}px) translateZ(0)`;
         });
 
-        lastScrollY = scrollY;
         ticking = false;
     };
 

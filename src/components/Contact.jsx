@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { FiSend, FiUser, FiMail, FiMessageSquare, FiActivity, FiShield } from "react-icons/fi";
+import { FiSend, FiActivity } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,10 +13,9 @@ const Contact = () => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const formRef = useRef();
+  const renderRef = useRef(null);
   
   const [loaded, setLoaded] = useState(false);
-  const [loadingProgress, setLoadingProgress] = useState(0);
-  const [currentFrameIdx, setCurrentFrameIdx] = useState(0);
 
   const frameCount = 160;
   const imagesRef = useRef([]);
@@ -27,34 +26,35 @@ const Contact = () => {
   // 1. Preload Sequence
   useEffect(() => {
     let loadedCount = 0;
+    const settleFrame = () => {
+      loadedCount++;
+      if (loadedCount === frameCount) setLoaded(true);
+    };
+
     for (let i = 0; i < frameCount; i++) {
         const img = new Image();
-        img.src = currentFrame(i);
         img.onload = () => {
-            loadedCount++;
-            setLoadingProgress(Math.floor((loadedCount / frameCount) * 100));
-            if (loadedCount === frameCount) setLoaded(true);
+          settleFrame();
+          if (Math.round(seqRef.current.frame) === i) renderRef.current?.();
         };
-        img.onerror = () => {
-            loadedCount++;
-            if (loadedCount === frameCount) setLoaded(true);
-        };
+        img.onerror = settleFrame;
         imagesRef.current.push(img);
+        img.src = currentFrame(i);
     }
   }, []);
 
   // 2. GSAP Scroll and Render Logic (Hero Sync)
   useEffect(() => {
-    if (!loaded) return;
-
+    const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     // Responsive Canvas Size
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
       render();
     };
 
@@ -76,21 +76,22 @@ const Contact = () => {
         
         ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
       }
-      setCurrentFrameIdx(frameIdx);
     };
 
     window.addEventListener("resize", resizeCanvas);
+    renderRef.current = render;
     resizeCanvas();
 
     // Scroll Animation - Sync with Hero logic
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: containerRef.current,
+        trigger: container,
         start: "top top",
         end: "+=4000",
         scrub: 1.2, // Smoother scrub
         pin: true,
-        anticipatePin: 1
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
       }
     });
 
@@ -103,9 +104,11 @@ const Contact = () => {
 
     return () => {
       window.removeEventListener("resize", resizeCanvas);
-      ScrollTrigger.getAll().filter(t => t.trigger === containerRef.current).forEach(t => t.kill());
+      tl.scrollTrigger?.kill(true);
+      tl.kill();
+      renderRef.current = null;
     };
-  }, [loaded]);
+  }, []);
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -130,28 +133,8 @@ const Contact = () => {
     <div
       ref={containerRef}
       id="contact"
-      className="relative w-full h-screen bg-[#020202] overflow-hidden flex items-center justify-center font-mono select-none"
+      className="relative w-full min-h-screen scroll-mt-24 bg-[#020202] overflow-hidden flex items-center justify-center px-4 py-20 md:px-6 md:py-12 font-mono"
     >
-      {/* 1. Loading Module (Ultra-high Z) */}
-      <AnimatePresence>
-        {!loaded && (
-          <motion.div 
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 flex flex-col items-center justify-center z-[100] bg-[#020202]"
-          >
-            <div className="text-cyan-400 font-mono text-[10px] uppercase tracking-[0.5em] mb-4 animate-pulse">
-              SYNCING_COMM_STREAM {loadingProgress}%
-            </div>
-            <div className="w-64 h-[2px] bg-cyan-950/30 overflow-hidden">
-               <motion.div 
-                 className="h-full bg-cyan-500" 
-                 style={{ width: `${loadingProgress}%` }}
-               />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* 2. Cinematic Canvas Layer (Z-0) */}
       <canvas
         ref={canvasRef}
@@ -165,7 +148,7 @@ const Contact = () => {
       {/* 4. Peripheral HUD Elements (Z-20) */}
       <AnimatePresence>
         {loaded && (
-          <motion.div 
+          <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="absolute inset-0 z-20 pointer-events-none p-10"
@@ -181,30 +164,27 @@ const Contact = () => {
                <FiActivity className="text-cyan-400 text-xs animate-pulse" />
                <span className="text-cyan-400/40 text-[9px] tracking-[0.4em] uppercase font-bold">Signal_Stable</span>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 
       {/* 5. Central Contact UI (Z-50) */}
-      <AnimatePresence>
-        {loaded && currentFrameIdx >= 120 && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 30 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-50 w-full max-w-4xl px-6 pointer-events-auto"
-          >
+      <Motion.div
+        initial={false}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        className="relative z-50 w-full max-w-4xl px-6 pointer-events-auto"
+      >
             <div className="text-center mb-8">
-              <h2 className="text-6xl md:text-9xl font-black text-white uppercase tracking-tighter leading-none">
+              <h2 className="text-4xl sm:text-6xl md:text-9xl font-black text-white uppercase tracking-tighter leading-none">
               Get in<span className="text-cyan-500 block sm:inline"> Touch</span>
             </h2>
             </div>
 
             <form
+              id="contact-form"
               ref={formRef}
               onSubmit={sendEmail}
-              className="bg-black/40 backdrop-blur-md border border-white/30 p-10 md:p-14 rounded-none shadow-[0_20px_50px_rgba(0,0,0,0.5)] space-y-10 group"
+              className="bg-black/40 backdrop-blur-md border border-white/30 p-6 sm:p-10 md:p-14 rounded-none shadow-[0_20px_50px_rgba(0,0,0,0.5)] space-y-8 md:space-y-10 group"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div className="space-y-3">
@@ -240,7 +220,7 @@ const Contact = () => {
               </div>
 
               <div className="flex justify-center md:justify-end">
-                <motion.button
+                <Motion.button
                 whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(6, 182, 212, 0.3)" }}
                 whileTap={{ scale: 0.95 }}
                 type="submit"
@@ -248,12 +228,46 @@ const Contact = () => {
               >
                 <span>SEND</span>
                 <FiSend className="text-lg transition-transform group-hover:translate-x-1" />
-              </motion.button>
+              </Motion.button>
               </div>
             </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-white/60 sm:text-xs">
+              <span className="text-cyan-400">Connect directly</span>
+              <a
+                href="https://www.linkedin.com/in/kona-venkata-sai-lakshmi/"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/KonaVenkataSaiLakshmi"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.instagram.com/decode_kvsl"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://venkatasailakshmi7.medium.com"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                Medium
+              </a>
+            </div>
+      </Motion.div>
 
       <ToastContainer
         position="bottom-right"

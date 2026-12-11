@@ -24,6 +24,15 @@ body {
   background-color: #020202;
 }
 
+.recognition-comments-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.recognition-comments-rail::-webkit-scrollbar {
+  display: none;
+}
+
 /* 3D Core Utilities */
 .perspective-2000 {
   perspective: 2000px;
@@ -45,6 +54,266 @@ body {
 
 .animate-pulseShadow {
   animation: pulseShadow 2s infinite;
+}
+
+@keyframes portfolio-explorer-flight {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  12% {
+    transform: translate3d(-7vw, -9vh, 0) rotate(7deg) scale(1.01);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  25% {
+    transform: translate3d(-21vw, -23vh, 0) rotate(-7deg) scale(0.99);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  38% {
+    transform: translate3d(-40vw, -39vh, 0) rotate(8deg) scale(1.02);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  51% {
+    transform: translate3d(-58vw, -28vh, 0) rotate(-6deg) scale(1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  64% {
+    transform: translate3d(-70vw, -46vh, 0) rotate(8deg) scale(0.98);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  77% {
+    transform: translate3d(-55vw, -64vh, 0) rotate(-8deg) scale(1.02);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  90% {
+    transform: translate3d(-28vw, -43vh, 0) rotate(6deg) scale(0.99);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.explorer-flight {
+  animation: portfolio-explorer-flight 32s linear infinite;
+  will-change: transform;
+}
+
+.explorer-flight--paused {
+  animation-play-state: paused;
+}
+
+.butterfly-bubble-shell {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background:
+    radial-gradient(ellipse at 32% 20%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.2) 12%, transparent 34%),
+    radial-gradient(circle at 72% 78%, rgba(56, 189, 248, 0.32), transparent 48%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(191, 219, 254, 0.1) 54%, rgba(216, 180, 254, 0.24)),
+    rgba(125, 211, 252, 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 3px 8px rgba(255, 255, 255, 0.4),
+    inset 0 -8px 12px rgba(56, 189, 248, 0.18),
+    0 0 22px rgba(125, 211, 252, 0.36),
+    0 0 42px rgba(216, 180, 254, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.butterfly-bubble-shell::before {
+  position: absolute;
+  z-index: 0;
+  top: 7px;
+  left: 12px;
+  width: 19px;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.78);
+  content: "";
+  filter: blur(0.5px);
+  transform: rotate(-25deg);
+}
+
+.butterfly-bubble-shell::after {
+  position: absolute;
+  z-index: 2;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+}
+
+.butterfly-bubble-shell--bursting {
+  animation: butterfly-bubble-burst 520ms ease-out forwards;
+}
+
+.butterfly-smile {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: butterfly-smile-pop 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.butterfly-thought-bubble {
+  position: absolute;
+  z-index: 20;
+  right: -8px;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(250px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border: 1px solid rgba(240, 171, 252, 0.8);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 18px rgba(167, 139, 250, 0.35);
+  color: #312e4b;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  animation: butterfly-thought-pop 5000ms ease-out both;
+  pointer-events: none;
+}
+
+.butterfly-thought-bubble::before,
+.butterfly-thought-bubble::after {
+  position: absolute;
+  right: 16px;
+  border: 1px solid rgba(240, 171, 252, 0.8);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  content: "";
+}
+
+.butterfly-thought-bubble::before {
+  bottom: -7px;
+  width: 8px;
+  height: 8px;
+}
+
+.butterfly-thought-bubble::after {
+  right: 9px;
+  bottom: -13px;
+  width: 4px;
+  height: 4px;
+}
+
+.butterfly-magic-text {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(100deg, #6d28d9, #be185d, #0369a1, #a21caf, #6d28d9);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 1px 3px rgba(124, 58, 237, 0.22));
+  animation: butterfly-magic-shimmer 2.4s linear infinite;
+}
+
+@keyframes butterfly-magic-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: -120% 50%;
+  }
+}
+
+@keyframes butterfly-bubble-burst {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  48% {
+    opacity: 0.92;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+    filter: blur(2px);
+  }
+}
+
+@keyframes butterfly-smile-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes butterfly-thought-pop {
+  0% {
+    opacity: 0;
+    transform: translate(7px, 8px) scale(0.8);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(0, -2px) scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: translate(-2px, -4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -10px) scale(0.95);
+  }
+}
+
+.butterfly-wing {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: butterfly-wing-flap 760ms ease-in-out infinite alternate;
+}
+
+.butterfly-wing--right {
+  animation-delay: -380ms;
+  animation-name: butterfly-wing-flap-reverse;
+}
+
+.butterfly-wing--paused {
+  animation-play-state: paused;
+}
+
+@keyframes butterfly-wing-flap {
+  from {
+    transform: perspective(100px) rotateY(0deg) scaleX(1);
+  }
+  to {
+    transform: perspective(100px) rotateY(48deg) scaleX(0.78);
+  }
+}
+
+@keyframes butterfly-wing-flap-reverse {
+  from {
+    transform: perspective(100px) rotateY(0deg) scaleX(1);
+  }
+  to {
+    transform: perspective(100px) rotateY(-48deg) scaleX(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer-flight,
+  .butterfly-wing,
+  .butterfly-bubble-shell,
+  .butterfly-smile,
+  .butterfly-thought-bubble,
+  .butterfly-magic-text {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 /* PARALLAX CSS */

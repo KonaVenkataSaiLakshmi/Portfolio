@@ -1,5 +1,5 @@
 import React from "react";
-import { FiAward, FiBookOpen, FiCode, FiDownload, FiTarget, FiShare2 } from "react-icons/fi";
+import { FiBookOpen, FiCode, FiCpu, FiDownload, FiShare2 } from "react-icons/fi";
 import * as SiIcons from "react-icons/si";
 
 /** Safe resolver for SiIcons; returns FiCode fallback if the requested icon isn't available. */
@@ -13,44 +13,47 @@ export default function About() {
   const Aboutdata = [
     {
       icon: <FiCode size={20} />,
-      title: "Languages",
-      desc: "Java, Python, SQL, JavaScript, Bash, YAML",
+      title: "Enterprise Engineering",
+      desc: "6 years building cloud-native applications and distributed platforms across IBM and AT&T",
+    },
+    {
+      icon: <FiCpu size={20} />,
+      title: "Generative & Agentic AI",
+      desc: "3.5+ years of hands-on GenAI since February 2023, including RAG, LLM integrations, and multi-agent workflows",
+    },
+    {
+      icon: <FiShare2 size={20} />,
+      title: "Technical Leadership",
+      desc: "Led engineering initiatives, contributed to architecture decisions, and mentored engineers",
     },
     {
       icon: <FiBookOpen size={20} />,
-      title: "Education",
-      desc: "B.Tech in Computer Science & Engineering",
-    },
-    {
-      icon: <FiAward size={20} />,
-      title: "Projects",
-      desc: "Built enterprise-grade data platforms, microservices & backend applications",
+      title: "Education & Certifications",
+      desc: "B.Tech in Computer Science & Engineering; Microsoft Azure Fundamentals (AZ-900) and SAFe 5 Practitioner",
     },
   ];
 
   const Tools = [
-    { icon: getSiIcon("SiJava", 24), title: "Java" },                       // mandatory
-    { icon: getSiIcon("SiSpring", 24), title: "Spring Boot" },             // backend / microservices
-    { icon: getSiIcon("SiKubernetes", 24), title: "Kubernetes" },          // orchestration
-    { icon: <FiTarget size={24} />, title: "System Design" },
-    { icon: getSiIcon("SiApachekafka", 24), title: "Apache Kafka" },       // streaming (safe fallback if missing)
-    { icon: getSiIcon("SiDatabricks", 24), title: "Databricks" },          // data platform
-    { icon: getSiIcon("SiPython", 24), title: "PySpark" },                 // PySpark / Python
-    { icon: getSiIcon("SiPostgresql", 24), title: "Data Engineering" },    // DB / data engineering
-    { icon: getSiIcon("SiSwagger", 24), title: "REST APIs" },              // OpenAPI / Swagger
-    { icon: <FiShare2 size={24} />, title: "Distributed Systems" },
-    { icon: getSiIcon("SiAmazonaws", 24), title: "Cloud Platforms" },      // replacement for Azure (widely available)
-    { icon: getSiIcon("SiAngular", 24), title: "Angular" },
+    { icon: <FiCpu size={24} />, title: "Agentic AI" },
+    { icon: getSiIcon("SiLangchain", 24), title: "LangChain" },
+    { icon: getSiIcon("SiLanggraph", 24), title: "LangGraph" },
+    { icon: getSiIcon("SiJava", 24), title: "Java" },
+    { icon: getSiIcon("SiPython", 24), title: "Python" },
+    { icon: getSiIcon("SiSpring", 24), title: "Spring Boot" },
+    { icon: getSiIcon("SiApachekafka", 24), title: "Apache Kafka" },
+    { icon: getSiIcon("SiDatabricks", 24), title: "Databricks" },
+    { icon: getSiIcon("SiMicrosoftazure", 24), title: "Microsoft Azure" },
+    { icon: getSiIcon("SiKubernetes", 24), title: "Kubernetes" },
     { icon: getSiIcon("SiRedis", 24), title: "Redis" },
     { icon: getSiIcon("SiDocker", 24), title: "Docker" },
-    { icon: getSiIcon("SiGithubactions", 24), title: "CI/CD & DevOps" },
-    { icon: getSiIcon("SiGit", 24), title: "Git & SCM" },
+    { icon: getSiIcon("SiOpenTelemetry", 24), title: "OpenTelemetry" },
+    { icon: <FiShare2 size={24} />, title: "Distributed Systems" },
   ];
 
   return (
     <div
       id="about"
-      className="relative w-full min-h-screen bg-[#020202] overflow-hidden flex items-center justify-end font-sans tracking-wide py-20 px-6 md:px-12"
+      className="relative w-full scroll-mt-24 bg-[#020202] overflow-hidden flex items-center justify-end font-sans tracking-wide px-6 py-8 md:px-12 md:py-10"
     >
       {/* --- BG EFFECTS --- */}
       <div
@@ -87,7 +90,7 @@ export default function About() {
         <div className="hidden lg:block w-[35%] h-full" />
 
         {/* Main Content Pane */}
-        <div className="w-full lg:w-[65%] flex flex-col space-y-10 pointer-events-auto bg-black/40 backdrop-blur-sm p-8 md:p-12 border border-white/5 rounded-2xl">
+        <div className="w-full lg:w-[65%] flex flex-col space-y-7 pointer-events-auto bg-black/40 backdrop-blur-sm p-6 sm:p-8 md:p-10 border border-white/5 rounded-2xl">
           {/* Header */}
           <div className="space-y-2">
             <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white tracking-tighter uppercase">
@@ -98,18 +101,18 @@ export default function About() {
           {/* Bio Paragraph */}
           <div className="robotic-section">
             <p className="text-gray-400 text-sm md:text-md lg:text-xl font-light leading-relaxed max-w-2xl">
-              <span className="text-white font-medium">Senior Software Engineer</span> building scalable enterprise
-              applications, distributed systems, and modern data platforms. I specialize in{" "}
-              <span className="text-white font-medium">Java, Spring Boot, Microservices, Kafka, Databricks, and Azure</span>.
-              My experience spans cloud native development, legacy modernization, and data engineering, from modernizing
-              enterprise services off CORBA based architectures to Spring Boot and REST APIs, to building event driven
-              microservices and secure identity systems. I focus on scalable system design, performance, and production
-              ready solutions.
+              <span className="text-white font-medium">Senior Software Engineer</span> with 6 years of experience
+              building enterprise platforms across IBM and AT&T. Since February 2023, I have applied{" "}
+              <span className="text-white font-medium">Generative AI and agentic patterns</span> to production-oriented
+              workflows, including LangGraph orchestration, schema-grounded RAG and NL-to-SQL, MCP integrations, and
+              human-reviewed tool execution. I bring that work together with deep experience in{" "}
+              <span className="text-white font-medium">Java, Python, distributed systems, Kafka, Databricks, and Azure</span>{" "}
+              to modernize complex platforms with security, reliability, and measurable outcomes in mind.
             </p>
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {Aboutdata.map((item) => (
               <div
                 key={item.title}
@@ -124,7 +127,7 @@ export default function About() {
 
           {/* Tech Dock */}
           <div className="space-y-4">
-            <h4 className="text-[10px] font-mono text-gray-500 tracking-[0.3em] uppercase">Core Tech Stack</h4>
+            <h4 className="text-[10px] font-mono text-gray-500 tracking-[0.3em] uppercase">Engineering & AI Toolkit</h4>
             <div className="flex flex-wrap gap-5">
               {Tools.map((tool) => (
                 <div
@@ -141,7 +144,7 @@ export default function About() {
           </div>
 
           {/* CTA */}
-          <div className="pt-6">
+          <div className="pt-2">
             <a
               href={encodeURI(`${import.meta.env.BASE_URL}/Kona Venkata Sai Lakshmi Resume.pdf`)}
               aria-label="Download resume"
