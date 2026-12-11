@@ -91,7 +91,7 @@ export default function Navbar() {
           <a
             href="#hero-container"
             aria-label="Kona Venkata Sai Lakshmi — home"
-            className="flex min-w-0 items-center gap-2.5 group"
+            className="flex min-w-0 items-center gap-2.5 group xl:shrink-0"
           >
             <img
               src={`${import.meta.env.BASE_URL}logo.jpeg`}
@@ -107,14 +107,14 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-10">
-            <ul className="flex space-x-8 items-center">
+          <div className="hidden xl:flex shrink-0 items-center space-x-6">
+            <ul className="flex space-x-5 items-center">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
                     onClick={() => setActiveLink(link.name)}
-                    className={`relative text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-300 pb-1 group ${
+                    className={`relative text-[10px] font-bold uppercase tracking-[0.22em] transition-all duration-300 pb-1 group ${
                       activeLink === link.name ? 'text-white' : 'text-white/40 hover:text-white'
                     }`}
                   >
@@ -152,7 +152,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-white/60 hover:text-white transition-colors z-[110]"
+            className="xl:hidden text-white/60 hover:text-white transition-colors z-[110]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
@@ -162,7 +162,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       <div 
-        className={`fixed inset-0 bg-black z-[90] flex flex-col items-center justify-center transition-all duration-500 ease-in-out md:hidden ${
+        className={`fixed inset-0 bg-black z-[90] flex flex-col items-center justify-center transition-all duration-500 ease-in-out xl:hidden ${
           isMobileMenuOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-full'
         }`}
       >
