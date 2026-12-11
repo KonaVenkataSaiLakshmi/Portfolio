@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import { motion as Motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiTwitter, FiLinkedin, FiInstagram, FiCpu, FiShield, FiActivity, FiArrowUpRight } from 'react-icons/fi';
 
 const Footer = () => {
   const [systemTime, setSystemTime] = useState('');
-  const [isHovered, setIsHovered] = useState(false);
 
   // Mouse tracking for radial glow
   const mouseX = useMotionValue(0);
@@ -19,7 +18,7 @@ const Footer = () => {
       mouseY.set(clientY);
     };
     window.addEventListener('mousemove', handleMouseMove);
-    
+
     const timer = setInterval(() => {
       const now = new Date();
       setSystemTime(now.toLocaleTimeString('en-US', { hour12: false }));
@@ -39,19 +38,19 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative w-full bg-[#050505] overflow-hidden pt-20 pb-10 font-sans selection:bg-red-500/30">
-      
+    <footer id="footer" className="relative w-full scroll-mt-24 bg-[#050505] overflow-hidden pt-10 pb-6 font-sans selection:bg-red-500/30">
+
       {/* --- BACKGROUND FX --- */}
       {/* Radial Glow following cursor */}
-      <motion.div
+      <Motion.div
         className="pointer-events-none absolute inset-0 z-0 opacity-40 mix-blend-screen"
         style={{
           background: `radial-gradient(circle at ${springX}px ${springY}px, rgba(6, 182, 212, 0.15) 0%, transparent 40%)`,
         }}
       />
-      
+
       {/* Digital Grid Overlay */}
-      <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" 
+      <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
            style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '50px 50px' }}>
       </div>
 
@@ -60,8 +59,8 @@ const Footer = () => {
       <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-cyan-600/5 blur-[120px] rounded-full animate-pulse delay-700 pointer-events-none" />
 
       {/* --- TOP DIVIDER (Animated Beam) --- */}
-      <div className="relative w-full h-[1px] bg-white/5 mb-20 overflow-hidden">
-        <motion.div 
+      <div className="relative w-full h-[1px] bg-white/5 mb-12 overflow-hidden">
+        <Motion.div
           animate={{ x: ['-100%', '200%'] }}
           transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
           className="absolute top-0 left-0 w-[200px] h-full bg-gradient-to-r from-transparent via-cyan-500 to-transparent shadow-[0_0_15px_rgba(6,182,212,0.5)]"
@@ -69,13 +68,10 @@ const Footer = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-16 md:gap-8">
-          
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
+
           {/* Section 1: Brand/Core */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="space-y-6"
           >
             <div className="flex items-center space-x-3 group cursor-pointer">
@@ -87,46 +83,44 @@ const Footer = () => {
               </h3>
             </div>
             <p className="text-gray-500 text-xs leading-relaxed uppercase tracking-widest font-light">
-              Designing the future of digital architecture with precision engineering and creative intelligence.
+              Building agentic AI workflows and resilient enterprise platforms with measurable impact.
             </p>
             <div className="flex items-center space-x-2">
               <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulseShadow"></span>
               <span className="text-[10px] text-gray-600 font-mono tracking-widest uppercase">System Status: Online</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Section 2: Navigation Hub */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <div
             className="space-y-6"
           >
             {/* <h4 className="text-[11px] font-mono font-bold text-cyan-500/80 tracking-[0.4em] uppercase">Control_Center</h4> */}
             <ul className="space-y-4">
-              {['About', 'Projects', 'Experience', 'Contact'].map((item) => (
-                <li key={item}>
-                  <a href={`#${item.toLowerCase()}`} className="group flex items-center text-xs text-gray-500 hover:text-white transition-all tracking-widest">
+              {[
+                { label: 'About', href: '#about' },
+                { label: 'Projects', href: '#projects' },
+                { label: 'Experience', href: '#services' },
+                { label: 'Impact & Awards', href: '#achievements' },
+                { label: 'Contact', href: '#contact' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="group flex items-center text-xs text-gray-500 hover:text-white transition-all tracking-widest">
                     <span className="w-0 group-hover:w-4 h-[1px] bg-cyan-500 mr-0 group-hover:mr-3 transition-all duration-300"></span>
-                    {item.toUpperCase()}
+                    {item.label.toUpperCase()}
                   </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Section 3: Tech Stack Info */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+          <div
             className="space-y-6"
           >
-            <h4 className="text-[11px] font-mono font-bold text-cyan-500/80 tracking-[0.4em] uppercase">Neural_Network</h4>
+            <h4 className="text-[11px] font-mono font-bold text-cyan-500/80 tracking-[0.4em] uppercase">Engineering_Stack</h4>
             <div className="flex flex-wrap gap-2">
-              {['Vite', 'React', 'GSAP', 'Framer', 'Three.js'].map((tech) => (
+              {['LangGraph', 'MCP', 'Java', 'Python', 'Kafka', 'Databricks', 'Azure', 'Redis'].map((tech) => (
                 <span key={tech} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[9px] text-gray-500 tracking-widest hover:border-cyan-500/30 hover:text-cyan-400 transition-colors cursor-default">
                   {tech.toUpperCase()}
                 </span>
@@ -135,27 +129,23 @@ const Footer = () => {
             <div className="pt-4 space-y-2">
               <div className="flex items-center space-x-2 text-[9px] text-gray-600 tracking-widest uppercase">
                 <FiShield className="text-cyan-500/40" />
-                <span>Encrypted Transaction</span>
+                <span>Governed AI & Enterprise Identity</span>
               </div>
               <div className="flex items-center space-x-2 text-[9px] text-gray-600 tracking-widest uppercase">
                 <FiActivity className="text-cyan-500/40" />
-                <span>Uptime: 99.98%</span>
+                <span>6 Years - IBM & AT&T</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Section 4: Social Comms */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
+          <div
             className="space-y-6"
           >
             <h4 className="text-[11px] font-mono font-bold text-cyan-500/80 tracking-[0.4em] uppercase">Links</h4>
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
-                <motion.a
+                <Motion.a
                   key={social.label}
                   href={social.url}
                   whileHover={{ y: -5, scale: 1.1 }}
@@ -164,12 +154,12 @@ const Footer = () => {
                   <div className="absolute inset-0 bg-cyan-600/0 group-hover:bg-cyan-600/5 blur-xl transition-all" />
                   <div className="absolute inset-0 border border-cyan-500/0 group-hover:border-cyan-500/40 rounded-xl opacity-0 group-hover:opacity-100 transition-all scale-110 group-hover:scale-100" />
                   {social.icon}
-                  
+
                   {/* Tooltip */}
                   <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-cyan-600 text-white text-[8px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none tracking-widest font-bold">
                     {social.label}
                   </span>
-                </motion.a>
+                </Motion.a>
               ))}
             </div>
             {/* <motion.button
@@ -181,11 +171,11 @@ const Footer = () => {
               <span>Initiate Transmission</span>
               <FiArrowUpRight className="text-lg group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </motion.button> */}
-          </motion.div>
+          </div>
         </div>
 
         {/* --- BOTTOM SECTION --- */}
-        <div className="mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex flex-col items-center md:items-end">
              <div className="text-[10px] text-gray-500 tracking-[0.4em] font-mono uppercase mb-1">
                 Local_Time: {systemTime}
@@ -195,7 +185,7 @@ const Footer = () => {
       </div>
 
       {/* Futuristic Scanline Overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03]" 
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03]"
            style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 4px)' }}>
       </div>
 

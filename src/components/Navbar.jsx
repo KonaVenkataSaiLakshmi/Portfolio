@@ -4,8 +4,9 @@ import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
 const navLinks = [
   { name: 'Home', href: '#' },
   { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#services' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#services' },
+  { name: 'Impact & Awards', href: '#achievements' },
   { name: 'Contact', href: '#contact' }
 ];
 
@@ -13,7 +14,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('Home');
-  const [isDarkMode, setIsDarkMode] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,25 +25,22 @@ export default function Navbar() {
 
   // Track which section is currently in view and sync activeLink to it
   useEffect(() => {
-    const sectionEntries = navLinks
-      .filter((link) => link.href !== '#') // Home has no matching section element
-      .map((link) => ({
-        name: link.name,
-        el: document.querySelector(link.href),
-      }))
-      .filter((entry) => entry.el); // drop any that don't exist in the DOM
-
-    if (sectionEntries.length === 0) {
-      console.warn(
-        'Navbar scrollspy: no matching section elements found. ' +
-        'Make sure your sections have ids like id="about", id="services", etc.'
-      );
-      return;
-    }
-
     const NAV_OFFSET = 120; // roughly navbar height + buffer, in px
+    const root = document.getElementById('root');
+    let sectionEntries = [];
+    let sectionObserver;
 
     const handleActiveSection = () => {
+      sectionEntries = navLinks
+        .filter((link) => link.href !== '#')
+        .map((link) => ({
+          name: link.name,
+          el: document.querySelector(link.href),
+        }))
+        .filter((entry) => entry.el);
+
+      if (sectionEntries.length === 0) return;
+
       const scrollPos = window.scrollY + NAV_OFFSET;
 
       // Before the first section, stay on Home
@@ -60,13 +57,20 @@ export default function Navbar() {
         }
       }
       setActiveLink(current.name);
+
+      if (sectionEntries.length === navLinks.length - 1) {
+        sectionObserver?.disconnect();
+      }
     };
 
-    handleActiveSection(); // set correct state on initial load
+    sectionObserver = new MutationObserver(handleActiveSection);
+    if (root) sectionObserver.observe(root, { childList: true, subtree: true });
+    handleActiveSection();
     window.addEventListener('scroll', handleActiveSection);
     window.addEventListener('resize', handleActiveSection);
 
     return () => {
+      sectionObserver.disconnect();
       window.removeEventListener('scroll', handleActiveSection);
       window.removeEventListener('resize', handleActiveSection);
     };
@@ -84,14 +88,23 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-12">
           
           {/* Logo & System Status */}
-          <div className="flex items-center space-x-4 group cursor-pointer" onClick={() => (window.location.href = '#')}>
-            <div className="flex flex-col">
-                <span className="text-white text-xl font-black tracking-[0.2em] uppercase leading-none">
+          <a
+            href="#hero-container"
+            aria-label="Kona Venkata Sai Lakshmi — home"
+            className="flex min-w-0 items-center gap-2.5 group"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}logo.jpeg`}
+              alt=""
+              className="h-8 w-8 flex-none rounded-full border border-white/20 object-cover sm:h-9 sm:w-9"
+            />
+            <div className="flex min-w-0 flex-col">
+                <span className="whitespace-nowrap text-xs font-black uppercase leading-none tracking-[0.12em] text-white sm:text-xl sm:tracking-[0.2em]">
                     KONA VENKATA SAI LAKSHMI<span className="text-blue-500 animate-pulse ml-0.5">.</span>
                 </span>
-                <span className="text-[8px] font-mono text-blue-400 mt-1 opacity-60 tracking-[0.3em] uppercase">SYSTEM ONLINE</span>
+                <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.18em] text-blue-400/80 sm:text-[8px] sm:tracking-[0.3em]">Senior Software Engineer · Agentic AI</span>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-10">
@@ -118,7 +131,7 @@ export default function Navbar() {
             </ul>
 
             {/* Action Group */}
-            <div className="flex items-center space-x-6 border-l border-white/10 pl-10 h-6">
+            <div className="flex h-auto items-center space-x-6 border-l border-white/10 pl-10">
                 {/* Theme Toggle */}
                 {/* <button 
                   onClick={() => setIsDarkMode(!isDarkMode)}
@@ -127,10 +140,13 @@ export default function Navbar() {
                   {isDarkMode ? <FiSun size={14} className="group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" /> : <FiMoon size={14} />}
                 </button> */}
 
-                {/* Hire Me Button */}
-                {/* <button className="px-5 py-1.5 border border-white/20 text-white font-mono text-[9px] uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all duration-500 rounded-sm">
+                <a
+                  href="#contact-form"
+                  onClick={() => setActiveLink("Contact")}
+                  className="rounded-sm border border-white/20 px-5 py-2 font-mono text-[9px] uppercase tracking-[0.3em] text-white transition-all duration-500 hover:bg-white hover:text-black"
+                >
                     Hire Me
-                </button> */}
+                </a>
             </div>
           </div>
 
@@ -175,9 +191,16 @@ export default function Navbar() {
             </li>
           ))}
           <li className={`pt-6 transition-all duration-500 ${isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: `${navLinks.length * 100}ms` }}>
-            <button className="px-12 py-3 border border-white/20 text-white font-mono text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-black transition-all rounded-sm">
+            <a
+              href="#contact-form"
+              onClick={() => {
+                setActiveLink("Contact");
+                setIsMobileMenuOpen(false);
+              }}
+              className="inline-block rounded-sm border border-white/20 px-12 py-3 font-mono text-[10px] uppercase tracking-[0.4em] text-white transition-all hover:bg-white hover:text-black"
+            >
                 Hire Me
-            </button>
+            </a>
           </li>
         </ul>
         
