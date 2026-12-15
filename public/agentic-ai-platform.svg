@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">Enterprise schema-grounded agentic AI platform</title>
+  <desc id="description">A LangGraph supervisor routes a user question through Neo4j schema grounding, specialist agents, governed SQL and MCP tools, then returns a grounded response with RBAC, approval, and tracing controls.</desc>
+  <style>
+    text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    .title { fill: #f4f4f5; font-size: 34px; font-weight: 750; letter-spacing: 1px; }
+    .subtitle { fill: #a1a1aa; font-size: 18px; }
+    .node { fill: #15161a; stroke: #555861; stroke-width: 2; }
+    .label { fill: #e5e7eb; font-size: 19px; font-weight: 650; }
+    .detail { fill: #a1a1aa; font-size: 15px; }
+    .flow { fill: none; stroke: #555861; stroke-width: 2.5; }
+    .packet { fill: #f4f4f5; }
+    .control { fill: #0d0e12; stroke: #4b4e56; stroke-width: 1.5; }
+    .control-text { fill: #e5e7eb; font-size: 16px; }
+    .eyebrow { fill: #a1a1aa; font-size: 13px; font-weight: 650; letter-spacing: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .packet { display: none; }
+    }
+  </style>
+  <rect width="1280" height="720" fill="#060708"/>
+  <text class="title" x="45" y="55">ENTERPRISE SCHEMA-GROUNDED AGENTIC AI</text>
+  <text class="subtitle" x="45" y="83">LangGraph orchestration · Neo4j schema context · governed NL-to-SQL</text>
+
+  <path class="flow" d="M204 310h30"/>
+  <path class="flow" d="M410 310h22v-75h13"/>
+  <path class="flow" d="M538 285v37"/>
+  <path class="flow" d="M615 385h28v-75h25"/>
+  <path class="flow" d="M850 310h35"/>
+  <path class="flow" d="M1055 310h35"/>
+  <g aria-hidden="true">
+    <circle class="packet" r="5"><animateMotion dur="1.4s" repeatCount="indefinite" path="M204 310H234"/></circle>
+    <circle class="packet" r="5"><animateMotion begin=".25s" dur="1.8s" repeatCount="indefinite" path="M410 310H432V235H445"/></circle>
+    <circle class="packet" r="5"><animateMotion begin=".5s" dur="1.2s" repeatCount="indefinite" path="M538 285V322"/></circle>
+    <circle class="packet" r="5"><animateMotion begin=".75s" dur="1.7s" repeatCount="indefinite" path="M615 385H643V310H665"/></circle>
+    <circle class="packet" r="5"><animateMotion begin="1s" dur="1.4s" repeatCount="indefinite" path="M850 310H885"/></circle>
+    <circle class="packet" r="5"><animateMotion begin="1.25s" dur="1.4s" repeatCount="indefinite" path="M1055 310H1090"/></circle>
+  </g>
+
+  <g>
+    <rect class="node" x="44" y="245" width="160" height="130" rx="18"/>
+    <text class="eyebrow" x="64" y="275">INPUT</text>
+    <text class="label" x="64" y="310">User question</text>
+    <text class="detail" x="64" y="341">Natural language</text>
+  </g>
+  <g>
+    <rect class="node" x="234" y="245" width="176" height="130" rx="18"/>
+    <text class="eyebrow" x="254" y="275">LANGGRAPH</text>
+    <text class="label" x="254" y="310">Supervisor</text>
+    <text class="detail" x="254" y="341">Route · plan · delegate</text>
+  </g>
+  <g>
+    <rect class="node" x="445" y="175" width="186" height="110" rx="18"/>
+    <text class="eyebrow" x="465" y="204">GROUNDING</text>
+    <text class="label" x="465" y="238">Neo4j schema</text>
+    <text class="detail" x="465" y="263">Entities · relations</text>
+  </g>
+  <g>
+    <rect class="node" x="445" y="322" width="186" height="126" rx="18"/>
+    <text class="eyebrow" x="465" y="351">SPECIALISTS</text>
+    <text class="label" x="465" y="385">NL-to-SQL</text>
+    <text class="detail" x="465" y="414">Grounded query plan</text>
+  </g>
+  <g>
+    <rect class="node" x="665" y="245" width="185" height="130" rx="18"/>
+    <text class="eyebrow" x="685" y="275">GOVERNANCE</text>
+    <text class="label" x="685" y="310">RBAC + approval</text>
+    <text class="detail" x="685" y="341">Policy checks · review</text>
+  </g>
+  <g>
+    <rect class="node" x="885" y="245" width="170" height="130" rx="18"/>
+    <text class="eyebrow" x="905" y="275">INTEGRATIONS</text>
+    <text class="label" x="905" y="310">SQL + MCP tools</text>
+    <text class="detail" x="905" y="341">Controlled execution</text>
+  </g>
+  <g>
+    <rect class="node" x="1090" y="245" width="150" height="130" rx="18"/>
+    <text class="eyebrow" x="1110" y="275">OUTPUT</text>
+    <text class="label" x="1110" y="310">Grounded</text>
+    <text class="label" x="1110" y="334">response</text>
+    <text class="detail" x="1110" y="358">Traceable result</text>
+  </g>
+
+  <rect class="control" x="48" y="535" width="1184" height="112" rx="18"/>
+  <text class="eyebrow" x="76" y="568">AGENT FLOW</text>
+  <text class="control-text" x="76" y="602">Question</text>
+  <text class="control-text" x="166" y="602">→</text>
+  <text class="control-text" x="194" y="602">Supervisor</text>
+  <text class="control-text" x="301" y="602">→</text>
+  <text class="control-text" x="329" y="602">Neo4j schema</text>
+  <text class="control-text" x="458" y="602">→</text>
+  <text class="control-text" x="486" y="602">NL-to-SQL / MCP</text>
+  <text class="control-text" x="657" y="602">→</text>
+  <text class="control-text" x="685" y="602">RBAC + approval</text>
+  <text class="control-text" x="849" y="602">→</text>
+  <text class="control-text" x="877" y="602">Grounded response</text>
+  <text class="detail" x="76" y="630">MCP integrations · Arize Phoenix · OpenTelemetry tracing</text>
+</svg>

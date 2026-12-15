@@ -5,7 +5,7 @@ import { motion as Motion, AnimatePresence } from "framer-motion";
 
 const projectData = [
   {
-    image: `${import.meta.env.BASE_URL}/EDF.gif`,
+    image: `${import.meta.env.BASE_URL}/agentic-ai-platform.svg`,
     title: "Enterprise Schema-Grounded Agentic AI Platform",
     description:
       "Designed a LangGraph multi-agent platform with supervisor routing, Neo4j schema grounding for NL-to-SQL, MCP integrations, RBAC, human approvals, and agent tracing.",
@@ -23,7 +23,7 @@ const projectData = [
     ],
   },
   {
-    image: `${import.meta.env.BASE_URL}/enterprise.gif`,
+    image: `${import.meta.env.BASE_URL}/multi-agent-workflow.svg`,
     title: "Registry-Driven Multi-Agent Workflow Framework",
     description:
       "Built a framework that composes registered agent capabilities, fans out parallel specialist work, and coordinates approvals, clarification, bounded memory, retries, and tracing.",
@@ -55,7 +55,7 @@ const projectData = [
     ],
   },
   {
-    image: `${import.meta.env.BASE_URL}/Event-Driven.gif`,
+    image: `${import.meta.env.BASE_URL}/EDF.gif`,
     title: "Contacts Bronze - Databricks DLT Ingestion Framework",
     description:
       "Designed registry-driven Auto Loader and DLT ingestion across 60+ tables and 8 schemas using 12 serverless pipelines, with data-quality checks, schema evolution, and exception routing.",
