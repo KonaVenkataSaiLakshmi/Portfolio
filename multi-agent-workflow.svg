@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">Registry-driven multi-agent workflow framework</title>
+  <desc id="description">A supervisor resolves a request against a capability registry, runs specialist agents in parallel, applies review and approval, and composes a response with bounded state, retries, PII protection, and tracing.</desc>
+  <style>
+    text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    .title { fill: #f4f4f5; font-size: 34px; font-weight: 750; letter-spacing: 1px; }
+    .subtitle { fill: #a1a1aa; font-size: 18px; }
+    .node { fill: #15161a; stroke: #555861; stroke-width: 2; }
+    .label { fill: #e5e7eb; font-size: 18px; font-weight: 650; }
+    .detail { fill: #a1a1aa; font-size: 14px; }
+    .flow { fill: none; stroke: #555861; stroke-width: 2.5; }
+    .packet { fill: #f4f4f5; }
+    .agent-box { fill: #191a1e; stroke: #555861; stroke-width: 1.5; animation: agentPulse 2.4s ease-in-out infinite; }
+    .control { fill: #0d0e12; stroke: #4b4e56; stroke-width: 1.5; }
+    .control-text { fill: #e5e7eb; font-size: 16px; }
+    .eyebrow { fill: #a1a1aa; font-size: 12px; font-weight: 650; letter-spacing: 2px; }
+    @keyframes agentPulse {
+      0%, 100% { fill: #191a1e; stroke: #555861; }
+      50% { fill: #25262b; stroke: #a1a1aa; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .packet, .agent-box { animation: none; }
+      .packet { display: none; }
+    }
+  </style>
+  <rect width="1280" height="720" fill="#060708"/>
+  <text class="title" x="45" y="55">REGISTRY-DRIVEN MULTI-AGENT WORKFLOW</text>
+  <text class="subtitle" x="45" y="83">Composable capabilities · parallel specialists · controlled orchestration</text>
+
+  <path class="flow" d="M185 322h40"/>
+  <path class="flow" d="M385 322h40"/>
+  <path class="flow" d="M600 322h40"/>
+  <path class="flow" d="M835 322h40"/>
+  <path class="flow" d="M1040 322h40"/>
+  <g aria-hidden="true">
+    <circle class="packet" r="5"><animateMotion dur="1.4s" repeatCount="indefinite" path="M185 322H225"/></circle>
+    <circle class="packet" r="5"><animateMotion begin=".3s" dur="1.4s" repeatCount="indefinite" path="M385 322H425"/></circle>
+    <circle class="packet" r="5"><animateMotion begin=".6s" dur="1.5s" repeatCount="indefinite" path="M600 322H640"/></circle>
+    <circle class="packet" r="5"><animateMotion begin=".9s" dur="1.5s" repeatCount="indefinite" path="M835 322H875"/></circle>
+    <circle class="packet" r="5"><animateMotion begin="1.2s" dur="1.4s" repeatCount="indefinite" path="M1040 322H1080"/></circle>
+  </g>
+
+  <g>
+    <rect class="node" x="35" y="252" width="150" height="140" rx="18"/>
+    <text class="eyebrow" x="53" y="282">REQUEST</text>
+    <text class="label" x="53" y="319">User goal</text>
+    <text class="detail" x="53" y="351">Clarify if needed</text>
+  </g>
+  <g>
+    <rect class="node" x="225" y="252" width="160" height="140" rx="18"/>
+    <text class="eyebrow" x="243" y="282">LANGGRAPH</text>
+    <text class="label" x="243" y="319">Supervisor</text>
+    <text class="detail" x="243" y="351">Plan · route · track</text>
+  </g>
+  <g>
+    <rect class="node" x="425" y="252" width="175" height="140" rx="18"/>
+    <text class="eyebrow" x="443" y="282">DISCOVERY</text>
+    <text class="label" x="443" y="319">Capability</text>
+    <text class="label" x="443" y="343">registry</text>
+    <text class="detail" x="443" y="370">Registered agents/tools</text>
+  </g>
+  <g>
+    <rect class="node" x="640" y="212" width="195" height="220" rx="18"/>
+    <text class="eyebrow" x="660" y="242">PARALLEL EXECUTION</text>
+    <rect class="agent-box" x="660" y="260" width="155" height="42" rx="10"/>
+    <text class="label" x="677" y="287">Specialist A</text>
+    <rect class="agent-box" style="animation-delay: .4s" x="660" y="313" width="155" height="42" rx="10"/>
+    <text class="label" x="677" y="340">Specialist B</text>
+    <rect class="agent-box" style="animation-delay: .8s" x="660" y="366" width="155" height="42" rx="10"/>
+    <text class="label" x="677" y="393">Specialist ...</text>
+  </g>
+  <g>
+    <rect class="node" x="875" y="252" width="165" height="140" rx="18"/>
+    <text class="eyebrow" x="893" y="282">SAFE REVIEW</text>
+    <text class="label" x="893" y="319">PII + policy</text>
+    <text class="detail" x="893" y="351">Approval · retry</text>
+  </g>
+  <g>
+    <rect class="node" x="1080" y="252" width="165" height="140" rx="18"/>
+    <text class="eyebrow" x="1098" y="282">COMPOSITION</text>
+    <text class="label" x="1098" y="319">Unified</text>
+    <text class="label" x="1098" y="343">response</text>
+    <text class="detail" x="1098" y="370">Specialist results</text>
+  </g>
+
+  <rect class="control" x="48" y="520" width="1184" height="126" rx="18"/>
+  <text class="eyebrow" x="76" y="552">WORKFLOW FLOW</text>
+  <text class="control-text" x="76" y="586">Request</text>
+  <text class="control-text" x="153" y="586">→</text>
+  <text class="control-text" x="181" y="586">Registry</text>
+  <text class="control-text" x="270" y="586">→</text>
+  <text class="control-text" x="298" y="586">Parallel agents</text>
+  <text class="control-text" x="440" y="586">→</text>
+  <text class="control-text" x="468" y="586">Review + approval</text>
+  <text class="control-text" x="644" y="586">→</text>
+  <text class="control-text" x="672" y="586">Composed response</text>
+  <text class="detail" x="76" y="619">Bounded memory · retries · PII redaction · OpenInference · LangSmith tracing</text>
+</svg>
