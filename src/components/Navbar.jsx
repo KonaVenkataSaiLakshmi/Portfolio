@@ -80,9 +80,9 @@ export default function Navbar() {
     <>
       <nav
         className={`fixed top-0 left-0 w-full z-[200] transition-all duration-500 ease-in-out border-b ${
-          isScrolled 
-            ? 'py-3 bg-black/80 backdrop-blur-lg border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)]' 
-            : 'py-6 bg-transparent border-transparent'
+          isScrolled
+            ? 'py-3 bg-black/90 backdrop-blur-lg border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+            : 'py-6 bg-black/75 backdrop-blur-lg border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.35)]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-12">
@@ -102,7 +102,7 @@ export default function Navbar() {
                 <span className="whitespace-nowrap text-xs font-black uppercase leading-none tracking-[0.12em] text-white sm:text-xl sm:tracking-[0.2em]">
                     KONA VENKATA SAI LAKSHMI<span className="text-blue-500 animate-pulse ml-0.5">.</span>
                 </span>
-                <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.18em] text-blue-400/80 sm:text-[8px] sm:tracking-[0.3em]">Senior Software Engineer · Agentic AI</span>
+                <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.18em] text-blue-300/90 sm:text-[8px] sm:tracking-[0.3em]">Senior Software Engineer · Agentic AI</span>
             </div>
           </a>
 
@@ -115,7 +115,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => setActiveLink(link.name)}
                     className={`relative text-[10px] font-bold uppercase tracking-[0.22em] transition-all duration-300 pb-1 group ${
-                      activeLink === link.name ? 'text-white' : 'text-white/40 hover:text-white'
+                      activeLink === link.name ? 'text-white' : 'text-white/75 hover:text-white'
                     }`}
                   >
                     {link.name}
@@ -152,7 +152,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="xl:hidden text-white/60 hover:text-white transition-colors z-[110]"
+            className="xl:hidden text-white/90 hover:text-white transition-colors z-[110]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
@@ -183,7 +183,7 @@ export default function Navbar() {
                   setIsMobileMenuOpen(false);
                 }}
                 className={`text-sm tracking-[0.4em] uppercase font-mono transition-all duration-300 ${
-                  activeLink === link.name ? 'text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]' : 'text-white/40 hover:text-white'
+                  activeLink === link.name ? 'text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]' : 'text-white/75 hover:text-white'
                 }`}
               >
                 {link.name}
