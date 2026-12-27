@@ -102,7 +102,7 @@ export default function Navbar() {
                 <span className="whitespace-nowrap text-xs font-black uppercase leading-none tracking-[0.12em] text-white sm:text-xl sm:tracking-[0.2em]">
                     KONA VENKATA SAI LAKSHMI<span className="text-blue-500 animate-pulse ml-0.5">.</span>
                 </span>
-                <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.18em] text-blue-300/90 sm:text-[8px] sm:tracking-[0.3em]">Senior Software Engineer · Agentic AI</span>
+                <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.08em] text-blue-300/90 sm:text-[8px] sm:tracking-[0.3em]">Senior Software Engineer · Tech Blogger · Agentic AI</span>
             </div>
           </a>
 

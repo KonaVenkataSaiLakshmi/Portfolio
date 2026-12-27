@@ -1,6 +1,7 @@
 import React from "react";
 import { FiBookOpen, FiCode, FiCpu, FiDownload, FiShare2 } from "react-icons/fi";
 import * as SiIcons from "react-icons/si";
+import ArtGallery from "./ArtGallery";
 
 /** Safe resolver for SiIcons; returns FiCode fallback if the requested icon isn't available. */
 function getSiIcon(iconName, size = 24, className = "") {
@@ -109,6 +110,10 @@ export default function About() {
               <span className="text-white font-medium">Java, Python, distributed systems, Kafka, Databricks, and Azure</span>{" "}
               to modernize complex platforms with security, reliability, and measurable outcomes in mind.
             </p>
+            <p className="mt-4 text-gray-400 text-sm md:text-md lg:text-xl font-light leading-relaxed max-w-2xl">
+              I am also a <span className="text-white font-medium">tech blogger</span>, writing about AI and software on
+              Medium. Away from the keyboard, I <span className="text-white font-medium">paint and sketch</span>.
+            </p>
           </div>
 
           {/* Cards Grid */}
@@ -142,6 +147,8 @@ export default function About() {
               ))}
             </div>
           </div>
+
+          <ArtGallery />
 
           {/* CTA */}
           <div className="pt-2">
