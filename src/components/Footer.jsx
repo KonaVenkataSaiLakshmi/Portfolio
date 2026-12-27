@@ -32,7 +32,7 @@ const Footer = () => {
 
   const socialLinks = [
     { icon: <FiGithub />, label: 'GITHUB', url: 'https://github.com/kona-venkata-sai-lakshmi', color: 'hover:text-red-500' },
-    { icon: <FiTwitter />, label: 'TWITTER', url: 'https://x.com/KONAVENKATASAI3', color: 'hover:text-cyan-400' },
+    { icon: <FiTwitter />, label: 'TWITTER', url: 'https://x.com/LOGICAL_HACKER', color: 'hover:text-cyan-400' },
     { icon: <FiLinkedin />, label: 'LINKEDIN', url: 'https://www.linkedin.com/in/kona-venkata-sai-lakshmi', color: 'hover:text-blue-500' },
     { icon: <FiInstagram />, label: 'INSTAGRAM', url: 'https://www.instagram.com/decode_kvsl', color: 'hover:text-violet-500' },
   ];

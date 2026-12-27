@@ -171,7 +171,7 @@ export default function Hero() {
 
                 <div ref={roleWrapperRef} className="relative inline-block max-w-full opacity-0">
                     <h2 className="text-[10px] sm:text-xs md:text-sm lg:text-base font-mono text-cyan-400 tracking-[0.06em] uppercase leading-relaxed pb-2">
-                        Senior Software Engineer | Agentic AI
+                        Senior Software Engineer | Tech Blogger | Agentic AI
                     </h2>
                     <div className="absolute bottom-0 left-0 w-full h-[1px] bg-white/60"></div>
                 </div>

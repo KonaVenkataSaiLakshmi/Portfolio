@@ -214,7 +214,7 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
         </h3>
 
         <p className="text-white/50 text-sm md:text-base font-mono uppercase tracking-[0.25em] mt-6">
-          Senior Software Engineer | Agentic AI | Distributed Systems
+          Senior Software Engineer | Tech Blogger | Agentic AI | Distributed Systems
         </p>
       </Motion.div>
     </div>
