@@ -87,10 +87,10 @@ export default function Hero() {
     <div id="hero-container" ref={containerRef} className="relative flex h-screen w-full items-center justify-center overflow-hidden bg-[#020202] font-sans tracking-wide">
 
         {/* --- SOCIAL LINKS --- */}
-        <ul aria-label="My profiles" className="portfolio-ui absolute bottom-3 left-1/2 z-[60] flex -translate-x-1/2 gap-1 md:landscape:bottom-8 md:landscape:left-[5%] md:landscape:-ml-2 md:landscape:translate-x-0 md:landscape:gap-0 xl:landscape:-ml-3 xl:landscape:gap-1">
+        <ul aria-label="My profiles" className="portfolio-ui absolute bottom-3 left-1/2 z-[60] flex -translate-x-1/2 gap-1 md:landscape:bottom-16 xl:landscape:bottom-8 md:landscape:left-[5%] md:landscape:-ml-1.5 md:landscape:translate-x-0 md:landscape:gap-0 xl:landscape:-ml-3 xl:landscape:gap-1">
             {profiles.map((profile) => (
                 <li key={profile.label}>
-                    <a href={profile.url} target="_blank" rel="noreferrer" aria-label={profile.label} title={profile.label} className="block rounded-full p-3 text-gray-300 md:landscape:p-2 xl:landscape:p-3 transition-colors hover:bg-white/10 hover:text-white">
+                    <a href={profile.url} target="_blank" rel="noreferrer" aria-label={profile.label} title={profile.label} className="block rounded-full p-3 text-gray-300 md:landscape:p-1.5 xl:landscape:p-3 transition-colors hover:bg-white/10 hover:text-white">
                         <profile.Icon size={20} aria-hidden="true" />
                     </a>
                 </li>
