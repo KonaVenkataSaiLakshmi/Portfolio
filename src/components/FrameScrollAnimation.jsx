@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion as Motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { drawCroppedFrame } from "../utils/drawCroppedFrame";
 
 const FrameScrollAnimation = ({ frameCount = 240 }) => {
   const containerRef = useRef(null);
@@ -124,7 +125,7 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
         offsetY = 0;
       }
 
-      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      drawCroppedFrame(ctx, img, offsetX, offsetY, drawWidth, drawHeight);
     };
 
     const resizeCanvas = () => {

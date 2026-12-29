@@ -27,25 +27,11 @@ export default function Services() {
         { opacity: 1, y: 0, duration: 0.4, ease: "none", stagger: 0.1 }
       );
 
-      // 2. Main Services Grid Stagger
-      tl.fromTo(".service-card", 
-        { opacity: 0, y: 40 }, 
-        { opacity: 1, y: 0, duration: 0.3, ease: "none", stagger: 0.1 },
-        "-=0.2"
-      );
-
-      // 3. Experience Cards Slide
+      // 2. Experience Cards Slide
       tl.fromTo([attRef.current, ibmRef.current], 
         { opacity: 0, y: 50 }, 
         { opacity: 1, y: 0, duration: 0.5, ease: "none", stagger: 0.15 },
         "-=0.3"
-      );
-
-      // UI corner lines animation for cards
-      tl.fromTo(".corner-line",
-        { scale: 0 },
-        { scale: 1, duration: 0.3, ease: "none", stagger: 0.05 },
-        "-=0.2"
       );
 
     }, containerRef);
@@ -57,7 +43,7 @@ export default function Services() {
     <section 
       id="services" 
       ref={containerRef}
-      className="relative px-6 py-8 md:px-12 md:py-10 lg:px-24 bg-[#000] text-white overflow-hidden scroll-mt-24"
+      className="relative px-6 py-16 md:py-24 md:px-12 lg:px-24 bg-[#000] text-white overflow-hidden scroll-mt-24"
     >
       {/* Background Subtle Grid */}
       <div className="absolute inset-0 z-0 opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)', backgroundSize: '60px 60px' }}></div>
@@ -66,14 +52,10 @@ export default function Services() {
 
       {/* Header */}
       <div ref={headerRef} className="max-w-7xl mx-auto text-center mb-10 md:mb-12 relative z-10">
-        <div className="inline-block px-3 py-1 border border-blue-500/30 bg-blue-500/5 rounded-sm mb-4">
-          {/* <p className="text-blue-400 font-mono text-[10px] uppercase tracking-[0.5em]">EXPERIENCE MODULE</p> */}
-        </div>
         <h2 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-4">
           Experience<span className="text-blue-500">.</span>
         </h2>
-        <div className="w-24 h-[1px] bg-blue-500/40 mx-auto mb-6"></div>
-        <p className="max-w-3xl mx-auto text-gray-500 font-light text-base leading-relaxed">
+        <p className="max-w-3xl mx-auto text-balance text-base leading-relaxed text-gray-400">
           Six years of engineering experience across enterprise AI, cloud-native platforms, distributed systems, and legacy modernization.
         </p>
       </div>
@@ -83,78 +65,60 @@ export default function Services() {
 
         {/* AT&T Card */}
         <div ref={attRef} className="w-full lg:w-1/2 relative">
-          <div className="lg:sticky lg:top-32 p-6 md:p-10 bg-[#0c0c0c] border border-white/[0.08] rounded-sm group overflow-hidden">
+          <div className="h-full p-6 md:p-10 bg-white/5 border border-white/10 rounded-[2rem] transition-colors hover:border-blue-500/50 group overflow-hidden">
             
-            {/* HUD Corner Lines */}
-            <div className="corner-line absolute top-2 left-2 w-4 h-4 border-t border-l border-blue-500/50"></div>
-            <div className="corner-line absolute top-2 right-2 w-4 h-4 border-t border-r border-blue-500/50"></div>
-            <div className="corner-line absolute bottom-2 left-2 w-4 h-4 border-b border-l border-blue-500/50"></div>
-            <div className="corner-line absolute bottom-2 right-2 w-4 h-4 border-b border-r border-blue-500/50"></div>
-
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-500/5 blur-[80px] group-hover:bg-blue-500/10 transition-all duration-1000" />
             
             <div className="relative z-10 flex flex-col h-full">
-              <div className="flex items-center gap-4 mb-6 md:mb-8">
-                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-sm text-blue-400 shrink-0">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-blue-400 shrink-0">
                   <FiBriefcase size={22} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold tracking-widest uppercase">AT&T</h3>
-                  <span className="text-[10px] font-mono text-gray-500 block tracking-[0.3em] mt-1">Sep 2025 - Oct 2026</span>
+                  <h3 className="text-2xl font-bold tracking-tight">AT&T</h3>
+                  <span className="mt-1 block text-sm uppercase tabular-nums text-gray-400">Sep 2025 - Oct 2026</span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 mb-6">
-                <div className="h-10 px-3 bg-white flex items-center justify-center rounded-sm">
-                  <span className="text-black font-black text-[12px] tracking-tighter">Software Engineer</span>
+              <div className="mb-3">
+                <div>
+                  <span className="text-lg font-semibold text-blue-300">Software Engineer</span>
                 </div>
               </div>
 
-              <p className="text-gray-400 font-light text-sm leading-relaxed mb-4 md:mb-8">
+              <p className="max-w-[65ch] text-base leading-relaxed text-gray-300">
                 Designed AT&T's <span className="text-white font-medium">LangGraph-based agentic AI workflows</span>,
                 integrating schema-grounded NL-to-SQL, MCP tools, RBAC, and human approvals. Also delivered Databricks
                 CDC pipelines across 60+ tables and Java/Spring Boot services with Kafka and Redis.
               </p>
             </div>
           </div>
-
-          {/* Micro HUD Footer */}
-          <div className="mt-6 flex justify-between items-center font-mono text-[9px] text-gray-700 tracking-[0.2em] px-2 opacity-50">
-            <span>&gt; SYSTEM DATA LOADED</span>
-            <span>0x034FB</span>
-          </div>
         </div>
 
         {/* IBM Card */}
         <div ref={ibmRef} className="w-full lg:w-1/2 relative">
-          <div className="lg:sticky lg:top-32 p-6 md:p-10 bg-[#0c0c0c] border border-white/[0.08] rounded-sm group overflow-hidden">
+          <div className="h-full p-6 md:p-10 bg-white/5 border border-white/10 rounded-[2rem] transition-colors hover:border-blue-500/50 group overflow-hidden">
             
-            {/* HUD Corner Lines */}
-            <div className="corner-line absolute top-2 left-2 w-4 h-4 border-t border-l border-blue-500/50"></div>
-            <div className="corner-line absolute top-2 right-2 w-4 h-4 border-t border-r border-blue-500/50"></div>
-            <div className="corner-line absolute bottom-2 left-2 w-4 h-4 border-b border-l border-blue-500/50"></div>
-            <div className="corner-line absolute bottom-2 right-2 w-4 h-4 border-b border-r border-blue-500/50"></div>
-
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-500/5 blur-[80px] group-hover:bg-blue-500/10 transition-all duration-1000" />
             
             <div className="relative z-10 flex flex-col h-full">
-              <div className="flex items-center gap-4 mb-6 md:mb-8">
-                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-sm text-blue-400 shrink-0">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-blue-400 shrink-0">
                   <FiBriefcase size={22} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold tracking-widest uppercase">IBM</h3>
-                  <span className="text-[10px] font-mono text-gray-500 block tracking-[0.3em] mt-1">FEB 2021 - AUG 2025</span>
+                  <h3 className="text-2xl font-bold tracking-tight">IBM</h3>
+                  <span className="mt-1 block text-sm uppercase tabular-nums text-gray-400">FEB 2021 - AUG 2025</span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 mb-6">
-                <div className="h-10 px-3 bg-white flex items-center justify-center rounded-sm">
-                  <span className="text-black font-black text-[12px] tracking-tighter">Cloud Full Stack Developer</span>
+              <div className="mb-3">
+                <div>
+                  <span className="text-lg font-semibold text-blue-300">Cloud Full Stack Developer</span>
                 </div>
               </div>
 
-              <p className="text-gray-400 font-light text-sm leading-relaxed mb-4 md:mb-8">
+              <p className="max-w-[65ch] text-base leading-relaxed text-gray-300">
                 Led the modernization of 30 DSM transaction types from CORBA to REST, and delivered MQ-backed workflow
                 services using <span className="text-white font-medium">Java, Spring Boot, RabbitMQ/IBM MQ, Oracle,
                 Sybase, and Kafka</span>. Began hands-on GenAI engineering in February 2023, applying LLM-assisted
@@ -162,18 +126,9 @@ export default function Services() {
               </p>
             </div>
           </div>
-
-          {/* Micro HUD Footer */}
-          <div className="mt-6 flex justify-between items-center font-mono text-[9px] text-gray-700 tracking-[0.2em] px-2 opacity-50">
-            <span>&gt; SYSTEM DATA LOADED</span>
-            <span>0x034FB</span>
-          </div>
         </div>
       </div>
 
-      {/* Grid Lines Overlay */}
-      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-white/[0.03] z-10"></div>
-      <div className="absolute top-0 right-1/2 w-[1px] h-full bg-white/[0.03] z-10"></div>
     </section>
   );
 }

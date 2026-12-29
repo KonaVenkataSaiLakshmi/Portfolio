@@ -240,7 +240,7 @@ const XTile = () => {
 };
 
 const LatestPosts = () => (
-  <section id="writing" className="scroll-mt-24 bg-[#020202] px-6 py-8 md:px-12 md:py-10 lg:px-24">
+  <section id="writing" className="scroll-mt-24 bg-[#020202] px-6 py-16 md:py-24 md:px-12 lg:px-24">
     <div className="mx-auto mb-10 max-w-7xl text-center md:mb-12">
       <h2 className="mb-6 text-4xl font-black uppercase tracking-tighter text-white md:text-6xl">
         Latest Posts<span className="text-blue-500">.</span>

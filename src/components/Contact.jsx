@@ -1,11 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion as Motion, AnimatePresence } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { FiSend, FiActivity } from "react-icons/fi";
+import { drawCroppedFrame } from "../utils/drawCroppedFrame";
+import { FiSend } from "react-icons/fi";
+import ProfileTiles from "./ProfileTiles";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +17,6 @@ const Contact = () => {
   const formRef = useRef();
   const renderRef = useRef(null);
   
-  const [loaded, setLoaded] = useState(false);
 
   const frameCount = 160;
   const imagesRef = useRef([]);
@@ -23,24 +24,25 @@ const Contact = () => {
 
   const currentFrame = (index) => `${import.meta.env.BASE_URL}/image3/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`;
 
-  // 1. Preload Sequence
+  // 1. Load the sequence once the visitor scrolls past the opening, so it does not slow the hero
   useEffect(() => {
-    let loadedCount = 0;
-    const settleFrame = () => {
-      loadedCount++;
-      if (loadedCount === frameCount) setLoaded(true);
-    };
+    const loadFrames = () => {
+      if (window.scrollY < window.innerHeight * 4) return;
+      window.removeEventListener("scroll", loadFrames);
 
-    for (let i = 0; i < frameCount; i++) {
+      for (let i = 0; i < frameCount; i++) {
         const img = new Image();
         img.onload = () => {
-          settleFrame();
           if (Math.round(seqRef.current.frame) === i) renderRef.current?.();
         };
-        img.onerror = settleFrame;
         imagesRef.current.push(img);
         img.src = currentFrame(i);
-    }
+      }
+    };
+
+    window.addEventListener("scroll", loadFrames, { passive: true });
+    loadFrames();
+    return () => window.removeEventListener("scroll", loadFrames);
   }, []);
 
   // 2. GSAP Scroll and Render Logic (Hero Sync)
@@ -74,7 +76,7 @@ const Contact = () => {
         const x = (canvas.width - img.width * scale) / 2;
         const y = (canvas.height - img.height * scale) / 2;
         
-        ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+        drawCroppedFrame(ctx, img, x, y, img.width * scale, img.height * scale);
       }
     };
 
@@ -133,7 +135,7 @@ const Contact = () => {
     <div
       ref={containerRef}
       id="contact"
-      className="relative w-full min-h-screen scroll-mt-24 bg-[#020202] overflow-hidden flex items-center justify-center px-4 py-20 md:px-6 md:py-12 font-mono"
+      className="relative w-full min-h-screen scroll-mt-24 bg-[#020202] overflow-hidden flex items-center justify-center px-4 py-20 md:px-6 md:py-12 font-sans"
     >
       {/* 2. Cinematic Canvas Layer (Z-0) */}
       <canvas
@@ -145,38 +147,15 @@ const Contact = () => {
       <div className="absolute inset-0 z-10 pointer-events-none bg-radial-vignette opacity-40" />
       <div className="absolute inset-0 z-10 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,transparent_0%,rgba(0,0,0,0.3)_100%)]" />
 
-      {/* 4. Peripheral HUD Elements (Z-20) */}
-      <AnimatePresence>
-        {loaded && (
-          <Motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="absolute inset-0 z-20 pointer-events-none p-10"
-          >
-            {/* Brackets */}
-            <div className="absolute top-10 left-10 w-24 h-24 border-t border-l border-cyan-500/20" />
-            <div className="absolute top-10 right-10 w-24 h-24 border-t border-r border-cyan-500/20" />
-            <div className="absolute bottom-10 left-10 w-24 h-24 border-b border-l border-cyan-500/20" />
-            <div className="absolute bottom-10 right-10 w-24 h-24 border-b border-r border-cyan-500/20" />
-
-            {/* Static HUD Text */}
-            <div className="absolute top-12 left-12 flex items-center space-x-3">
-               <FiActivity className="text-cyan-400 text-xs animate-pulse" />
-               <span className="text-cyan-400/40 text-[9px] tracking-[0.4em] uppercase font-bold">Signal_Stable</span>
-            </div>
-          </Motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* 5. Central Contact UI (Z-50) */}
+      {/* 4. Central Contact UI (Z-50) */}
       <Motion.div
         initial={false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         className="relative z-50 w-full max-w-4xl px-6 pointer-events-auto"
       >
             <div className="text-center mb-8">
-              <h2 className="text-4xl sm:text-6xl md:text-9xl font-black text-white uppercase tracking-tighter leading-none">
-              Get in<span className="text-cyan-500 block sm:inline"> Touch</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter">
+              Get in<span className="text-blue-500"> Touch</span>
             </h2>
             </div>
 
@@ -184,47 +163,50 @@ const Contact = () => {
               id="contact-form"
               ref={formRef}
               onSubmit={sendEmail}
-              className="bg-black/40 backdrop-blur-md border border-white/30 p-6 sm:p-10 md:p-14 rounded-none shadow-[0_20px_50px_rgba(0,0,0,0.5)] space-y-8 md:space-y-10 group"
+              className="bg-black/70 backdrop-blur-md border border-white/15 p-6 sm:p-10 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] space-y-6"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
-                  <label className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-cyan-500 block ml-1">NAME</label>
+                  <label htmlFor="contact-name" className="block text-sm font-semibold text-gray-200">NAME</label>
                   <input
+                    id="contact-name"
                     name="name"
                     type="text"
                     placeholder="ENTER NAME"
                     required
-                    className="w-full bg-white/5 border-b border-white/30 py-5 px-6 text-white text-[13px] outline-none focus:border-cyan-600 transition-all placeholder:text-white-500/40"
+                    className="w-full rounded-xl border border-white/20 bg-white/5 px-5 py-4 text-base text-white outline-none transition-colors focus:border-blue-400 focus:ring-1 focus:ring-blue-400 placeholder:text-gray-400"
                   />
                 </div>
                 <div className="space-y-3">
-                  <label className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-cyan-500 block ml-1">EMAIL</label>
+                  <label htmlFor="contact-email" className="block text-sm font-semibold text-gray-200">EMAIL</label>
                   <input
+                    id="contact-email"
                     name="email"
                     type="email"
                     placeholder="ENTER EMAIL"
                     required
-                    className="w-full bg-white/5 border-b border-white/30 py-5 px-6 text-white text-[13px] outline-none focus:border-cyan-600 transition-all placeholder:text-white-500/40"
+                    className="w-full rounded-xl border border-white/20 bg-white/5 px-5 py-4 text-base text-white outline-none transition-colors focus:border-blue-400 focus:ring-1 focus:ring-blue-400 placeholder:text-gray-400"
                   />
                 </div>
               </div>
 
               <div className="space-y-3">
-                <label className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-cyan-500 block ml-1">MESSAGE</label>
+                <label htmlFor="contact-message" className="block text-sm font-semibold text-gray-200">MESSAGE</label>
                 <textarea
-                  name="message"
+                  id="contact-message"
+                    name="message"
                   placeholder="ENTER MESSAGE"
                   required
-                  className="w-full bg-white/5 border-b border-white/30 py-5 px-6 text-white text-[13px] outline-none focus:border-cyan-600 transition-all min-h-[140px] resize-none placeholder:text-white-500/40"
+                  className="w-full rounded-xl border border-white/20 bg-white/5 px-5 py-4 text-base text-white outline-none transition-colors focus:border-blue-400 focus:ring-1 focus:ring-blue-400 min-h-[140px] resize-none placeholder:text-gray-400"
                 />
               </div>
 
               <div className="flex justify-center md:justify-end">
                 <Motion.button
-                whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(6, 182, 212, 0.3)" }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="group flex items-center space-x-6 bg-cyan-600 text-black font-black text-[11px] uppercase tracking-[0.6em] px-24 py-6 shadow-2xl transition-all"
+                className="group flex items-center justify-center gap-3 rounded-full bg-blue-600 px-12 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-blue-500"
               >
                 <span>SEND</span>
                 <FiSend className="text-lg transition-transform group-hover:translate-x-1" />
@@ -232,47 +214,15 @@ const Contact = () => {
               </div>
             </form>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-white/60 sm:text-xs">
-              <span className="text-cyan-400">Connect directly</span>
-              <a
-                href="https://www.linkedin.com/in/kona-venkata-sai-lakshmi/"
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://github.com/KonaVenkataSaiLakshmi"
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://www.instagram.com/decode_kvsl"
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://venkatasailakshmi7.medium.com"
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                Medium
-              </a>
+            <div className="mt-6">
+              <ProfileTiles />
             </div>
       </Motion.div>
 
       <ToastContainer
         position="bottom-right"
-        toastClassName="bg-black border border-cyan-500/30 text-white font-mono text-[9px] rounded-none backdrop-blur-xl"
-        progressClassName="bg-cyan-600"
+        toastClassName="bg-black border border-blue-500/30 text-white font-mono text-[9px] rounded-none backdrop-blur-xl"
+        progressClassName="bg-blue-600"
       />
     </div>
   );

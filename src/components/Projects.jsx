@@ -1,12 +1,33 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiX } from "react-icons/fi";
+import { FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 
 const projectData = [
   {
+    image: `${import.meta.env.BASE_URL}starr-claims-copilot.webp`,
+    title: "Starr Health Claims Copilot",
+    featured: true,
+    demoUrl: "https://starr-claims-copilot-gray.vercel.app/",
+    codeUrl: "https://github.com/KonaVenkataSaiLakshmi/starr-claims-copilot",
+    description:
+      "Built solo for the final round of the Healthcare FDE hackathon. It reads scanned health claims, works out what the policy pays, and helps officers decide. A rules engine calculates every amount and names the clause, with a language model as the second reader. It matched all 20 labelled sample claims to the rupee.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Azure Document Intelligence",
+      "Groq",
+      "PostgreSQL",
+      "SOAP",
+      "Docker",
+      "Vercel",
+    ],
+  },
+  {
     image: `${import.meta.env.BASE_URL}/agentic-ai-platform.svg`,
     title: "Enterprise Schema-Grounded Agentic AI Platform",
+    featured: true,
     description:
       "Designed a LangGraph multi-agent platform with supervisor routing, Neo4j schema grounding for NL-to-SQL, MCP integrations, RBAC, human approvals, and agent tracing.",
     tags: [
@@ -122,6 +143,30 @@ const projectData = [
   },
 ];
 
+const ProjectLinks = ({ project }) =>
+  project.demoUrl && (
+    <div className="mt-6 flex flex-wrap gap-3">
+      <a
+        href={project.demoUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-500"
+      >
+        Live demo
+        <FiExternalLink aria-hidden="true" />
+      </a>
+      <a
+        href={project.codeUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white/10"
+      >
+        <FiGithub aria-hidden="true" />
+        Source code
+      </a>
+    </div>
+  );
+
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
@@ -141,10 +186,10 @@ const Projects = () => {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="scroll-mt-24 bg-[#020202] px-6 py-8 md:px-12 md:py-10 lg:px-24">
+    <section id="projects" className="scroll-mt-24 bg-[#020202] px-6 py-16 md:py-24 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto text-center mb-10 md:mb-12">
         <p
-          className="text-blue-500 font-mono tracking-[0.4em] uppercase text-[10px] mb-4"
+          className="mb-3 text-sm font-semibold text-blue-400"
         >
           Selected Projects
         </p>
@@ -153,17 +198,20 @@ const Projects = () => {
         >
           AI, Platforms & Modernization<span className="text-blue-500">.</span>
         </h2>
-        <p className="max-w-3xl mx-auto text-gray-500 text-sm md:text-base leading-relaxed">
+        <p className="max-w-3xl mx-auto text-balance text-gray-400 text-base leading-relaxed">
           A selection of enterprise AI, data, backend, and modernization work, with each project focused on its architecture and measurable impact.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projectData.map((project) => (
           <Motion.article
             key={project.title}
-            whileHover={{ y: -8 }}
-            className="group overflow-hidden rounded-[2rem] bg-white/5 border border-white/10"
+            whileHover={{ y: -4 }}
+            className={`group overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 transition-colors hover:border-blue-500/50 ${
+              // Two featured projects span the grid, which leaves two full rows of three below them.
+              project.featured ? "md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.45fr_1fr] lg:items-center" : ""
+            }`}
           >
             <button
               type="button"
@@ -178,25 +226,31 @@ const Projects = () => {
               />
               <div className="absolute inset-0 bg-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-white bg-black/60 px-4 py-2 rounded-full border border-white/20">
+                <span className="bg-black/70 text-sm font-medium text-white px-4 py-2 rounded-full border border-white/20">
                   View project
                 </span>
               </div>
             </button>
 
-            <div className="p-7">
-              <h3 className="text-xl font-black text-white mb-3 tracking-tight uppercase">{project.title}</h3>
-              <p className="text-sm text-gray-400 leading-relaxed mb-5">{project.description}</p>
+            <div className={project.featured ? "p-7 lg:p-10" : "p-7"}>
+              <h3 className={`mb-3 text-balance font-bold tracking-tight text-white ${
+                  project.featured ? "text-2xl lg:text-3xl" : "text-xl"
+                }`}
+              >
+                {project.title}
+              </h3>
+              <p className="mb-5 text-[15px] leading-relaxed text-gray-300">{project.description}</p>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[9px] uppercase tracking-widest font-mono px-3 py-1 bg-white/10 text-blue-300 rounded-full"
+                    className="rounded-full bg-blue-400/10 px-3 py-1 text-xs text-blue-200"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
+              <ProjectLinks project={project} />
             </div>
           </Motion.article>
         ))}
@@ -238,7 +292,7 @@ const Projects = () => {
                 </div>
 
                 <div className="p-6 md:p-8 border-t border-white/10">
-                  <h3 className="text-xl md:text-2xl font-black text-white mb-3 tracking-tight uppercase">
+                  <h3 className="text-xl md:text-2xl mb-3 font-bold tracking-tight text-white">
                     {selectedProject.title}
                   </h3>
                   <p className="text-sm text-gray-300 leading-relaxed mb-5">{selectedProject.description}</p>
@@ -246,12 +300,13 @@ const Projects = () => {
                     {selectedProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[9px] uppercase tracking-widest font-mono px-3 py-1 bg-white/10 text-blue-300 rounded-full"
+                        className="rounded-full bg-blue-400/10 px-3 py-1 text-xs text-blue-200"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
+                  <ProjectLinks project={selectedProject} />
                 </div>
               </Motion.div>
             </Motion.div>

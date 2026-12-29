@@ -9,6 +9,12 @@ import {
 
 const impact = [
   {
+    icon: <FiActivity size={20} />,
+    value: "24h to <100ms",
+    label: "Contact retrieval",
+    description: "Improved a specific downstream workflow with caching and async processing.",
+  },
+  {
     icon: <FiDatabase size={20} />,
     value: "60+",
     label: "CDC tables",
@@ -25,12 +31,6 @@ const impact = [
     value: "30",
     label: "DSM transactions",
     description: "Led CORBA-to-REST modernization across enterprise transaction types.",
-  },
-  {
-    icon: <FiActivity size={20} />,
-    value: "24h to <100ms",
-    label: "Contact retrieval",
-    description: "Improved a specific downstream workflow with caching and async processing.",
   },
   {
     icon: <FiShield size={20} />,
@@ -107,17 +107,6 @@ const recognitionComments = [
   },
 ];
 
-const recognitionCardThemes = [
-  "border-blue-400/40 bg-blue-950/50",
-  "border-violet-400/40 bg-violet-950/40",
-  "border-cyan-400/40 bg-cyan-950/40",
-  "border-emerald-400/40 bg-emerald-950/40",
-  "border-amber-400/40 bg-amber-950/40",
-  "border-rose-400/40 bg-rose-950/40",
-  "border-sky-400/40 bg-sky-950/40",
-  "border-fuchsia-400/40 bg-fuchsia-950/40",
-];
-
 export default function Achievements() {
   const commentsRailRef = useRef(null);
   const commentsResumeTimeoutRef = useRef(null);
@@ -184,30 +173,32 @@ export default function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative scroll-mt-24 overflow-hidden bg-[#050505] px-6 py-8 text-white md:px-12 md:py-10 lg:px-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#050505] px-6 text-white py-16 md:py-24 md:px-12 lg:px-24"
     >
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-10 text-center">
-          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.4em] text-blue-500">
+          <p className="mb-3 text-sm font-semibold text-blue-400">
             Outcomes & Recognition
           </p>
           <h2 className="mb-4 text-4xl font-black uppercase tracking-tighter md:text-6xl">
             Engineering Impact<span className="text-blue-500">.</span>
           </h2>
-          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-gray-400 md:text-base">
+          <p className="mx-auto max-w-3xl text-balance text-base leading-relaxed text-gray-400">
             Selected outcomes across enterprise AI, data engineering, platform modernization, and production security.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-          {impact.map((item) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
+          {impact.map((item, index) => (
             <article
               key={item.label}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-blue-500/40"
+              className={`rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-blue-500/50 ${
+                index < 2 ? "sm:col-span-3" : "sm:col-span-2"
+              }`}
             >
               <div className="mb-5 text-blue-400">{item.icon}</div>
-              <p className="mb-2 text-3xl font-black tracking-tight text-white md:text-4xl">{item.value}</p>
-              <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-blue-200">{item.label}</h3>
+              <p className={`mb-2 font-black tracking-tight text-white ${index < 2 ? "text-4xl lg:text-6xl" : "text-4xl"}`}>{item.value}</p>
+              <h3 className="mb-3 text-base font-semibold text-blue-200">{item.label}</h3>
               <p className="text-sm leading-relaxed text-gray-400">{item.description}</p>
             </article>
           ))}
@@ -218,7 +209,7 @@ export default function Achievements() {
             <FiAward size={28} />
           </div>
           <div>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.3em] text-blue-400">AT&T Recognition</p>
+            <p className="mb-1 text-sm font-semibold text-blue-400">AT&T Recognition</p>
             <h3 className="mb-2 text-xl font-bold text-white md:text-2xl">
               2 Connection Awards + 1 Transformer Award
             </h3>
@@ -228,9 +219,9 @@ export default function Achievements() {
           </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-16">
           <div className="mb-6 text-center">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-blue-400">
+            <p className="mb-3 text-sm font-semibold text-blue-400">
               Manager &amp; Team Recognition
             </p>
             <h3 className="text-2xl font-bold text-white md:text-3xl">
@@ -250,19 +241,21 @@ export default function Achievements() {
             onKeyDown={pauseCommentsAutoScroll}
           >
             <div className="flex w-max gap-4" role="list" aria-label="Selected recognition comments">
-              {recognitionComments.map((item, index) => (
+              {recognitionComments.map((item) => (
                 <article
                   key={`${item.organization}-${item.date}-${item.author}`}
-                  className={`w-[85vw] max-w-md flex-none rounded-2xl border p-5 transition-colors md:p-6 ${recognitionCardThemes[index % recognitionCardThemes.length]}`}
+                  className={`flex w-[78vw] flex-none flex-col rounded-2xl border border-white/10 bg-white/5 p-6 ${
+                    item.comment.length > 400 ? "sm:max-w-3xl" : "sm:max-w-sm"
+                  }`}
                   role="listitem"
                 >
-                  <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-blue-400">
+                  <p className="mb-3 text-sm font-semibold text-blue-400">
                     {item.organization} · {item.date}
                   </p>
-                  <blockquote className="min-h-28 text-sm leading-relaxed text-gray-200 md:text-base">
+                  <blockquote className="mb-6 text-base leading-relaxed text-gray-200">
                     “{item.comment}”
                   </blockquote>
-                  <p className="mt-5 border-t border-white/10 pt-4 text-xs text-gray-400">
+                  <p className="mt-auto border-t border-white/10 pt-4 text-sm text-gray-400">
                     {item.attribution ? `${item.attribution}: ` : "From "}
                     <span className="font-medium text-gray-300">{item.author}</span>
                   </p>
