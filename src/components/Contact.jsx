@@ -6,83 +6,55 @@ import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { drawCroppedFrame } from "../utils/drawCroppedFrame";
+import { createFrameSequence } from "../utils/frameSequence";
 import { FiSend } from "react-icons/fi";
 import ProfileTiles from "./ProfileTiles";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const frameCount = 160;
+const frameUrl = (index) =>
+  `${import.meta.env.BASE_URL}image3/ezgif-frame-${String(index + 1).padStart(3, "0")}.jpg`;
+
 const Contact = () => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const formRef = useRef();
-  const renderRef = useRef(null);
-  
 
-  const frameCount = 160;
-  const imagesRef = useRef([]);
-  const seqRef = useRef({ frame: 0 });
-
-  const currentFrame = (index) => `${import.meta.env.BASE_URL}/image3/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`;
-
-  // 1. Load the sequence once the visitor scrolls past the opening, so it does not slow the hero
-  useEffect(() => {
-    const loadFrames = () => {
-      if (window.scrollY < window.innerHeight * 4) return;
-      window.removeEventListener("scroll", loadFrames);
-
-      for (let i = 0; i < frameCount; i++) {
-        const img = new Image();
-        img.onload = () => {
-          if (Math.round(seqRef.current.frame) === i) renderRef.current?.();
-        };
-        imagesRef.current.push(img);
-        img.src = currentFrame(i);
-      }
-    };
-
-    window.addEventListener("scroll", loadFrames, { passive: true });
-    loadFrames();
-    return () => window.removeEventListener("scroll", loadFrames);
-  }, []);
-
-  // 2. GSAP Scroll and Render Logic (Hero Sync)
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!canvas || !container) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const ctx = canvas?.getContext("2d");
+    if (!ctx || !container) return undefined;
 
-    // Responsive Canvas Size
+    const playhead = { frame: 0 };
+    const sequence = createFrameSequence({
+      count: frameCount,
+      urlFor: frameUrl,
+      draw: (picture) => {
+        const scale = Math.max(canvas.width / picture.width, canvas.height / picture.height);
+        const width = picture.width * scale;
+        const height = picture.height * scale;
+        drawCroppedFrame(ctx, picture, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+      },
+    });
+
     const resizeCanvas = () => {
       canvas.width = container.clientWidth;
       canvas.height = container.clientHeight;
-      render();
+      sequence.redraw();
     };
-
-    const render = () => {
-      if (!canvas || !imagesRef.current.length) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      let frameIdx = Math.round(seqRef.current.frame);
-      if (frameIdx >= frameCount) frameIdx = frameCount - 1;
-
-      const img = imagesRef.current[frameIdx];
-      if (img && img.complete && img.naturalWidth !== 0) {
-        const scale = Math.max(
-          canvas.width / img.width,
-          canvas.height / img.height
-        );
-        const x = (canvas.width - img.width * scale) / 2;
-        const y = (canvas.height - img.height * scale) / 2;
-        
-        drawCroppedFrame(ctx, img, x, y, img.width * scale, img.height * scale);
-      }
-    };
-
     window.addEventListener("resize", resizeCanvas);
-    renderRef.current = render;
     resizeCanvas();
+
+    // Load the sequence once the visitor scrolls past the opening, so it does not slow the hero.
+    const startWhenPastOpening = () => {
+      if (window.scrollY < window.innerHeight * 4) return;
+      window.removeEventListener("scroll", startWhenPastOpening);
+      sequence.start();
+    };
+    window.addEventListener("scroll", startWhenPastOpening, { passive: true });
+    startWhenPastOpening();
 
     // Scroll Animation - Sync with Hero logic
     const tl = gsap.timeline({
@@ -97,18 +69,18 @@ const Contact = () => {
       }
     });
 
-    tl.to(seqRef.current, {
+    tl.to(playhead, {
       frame: frameCount - 1,
-      snap: "frame",
       ease: "none",
-      onUpdate: render
+      onUpdate: () => sequence.show(playhead.frame)
     });
 
     return () => {
       window.removeEventListener("resize", resizeCanvas);
       tl.scrollTrigger?.kill(true);
       tl.kill();
-      renderRef.current = null;
+      window.removeEventListener("scroll", startWhenPastOpening);
+      sequence.destroy();
     };
   }, []);
 

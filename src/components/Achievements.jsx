@@ -222,7 +222,7 @@ export default function Achievements() {
         <div className="mt-16">
           <div className="mb-6 text-center">
             <p className="mb-3 text-sm font-semibold text-blue-400">
-              Manager &amp; Team Recognition
+              Leadership Recognitions
             </p>
             <h3 className="text-2xl font-bold text-white md:text-3xl">
               Recognition, in their words
@@ -234,7 +234,7 @@ export default function Achievements() {
             className="recognition-comments-rail overflow-x-auto rounded-2xl pb-4"
             tabIndex={0}
             role="region"
-            aria-label="Scrollable manager and team recognition comments"
+            aria-label="Scrollable leadership recognition comments"
             onPointerDown={pauseCommentsAutoScroll}
             onWheel={pauseCommentsAutoScroll}
             onTouchStart={pauseCommentsAutoScroll}

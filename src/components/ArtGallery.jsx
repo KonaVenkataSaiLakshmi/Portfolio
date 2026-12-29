@@ -3,18 +3,6 @@ import { FiChevronLeft, FiChevronRight, FiPause, FiPlay, FiX } from "react-icons
 
 const artworks = [
   {
-    file: "moonlit-night",
-    title: "Moonlit Night",
-    medium: "Pair of paintings",
-    alt: "Two paintings of a couple leaning together under a full moon and a shooting star",
-  },
-  {
-    file: "lord-venkateswara",
-    title: "Lord Venkateswara",
-    medium: "Painting",
-    alt: "Painting of Lord Venkateswara with a gold crown and flower garlands on a black background",
-  },
-  {
     file: "lion",
     title: "Lion",
     medium: "Pencil sketch",
@@ -25,6 +13,18 @@ const artworks = [
     title: "Graduation Portrait",
     medium: "Pencil sketch",
     alt: "Pencil sketch of a woman wearing a graduation cap and gown",
+  },
+  {
+    file: "lord-venkateswara",
+    title: "Lord Venkateswara",
+    medium: "Painting",
+    alt: "Painting of Lord Venkateswara with a gold crown and flower garlands on a black background",
+  },
+  {
+    file: "moonlit-night",
+    title: "Moonlit Night",
+    medium: "Pair of paintings",
+    alt: "Two paintings of a couple leaning together under a full moon and a shooting star",
   },
   {
     file: "snowboarder",
