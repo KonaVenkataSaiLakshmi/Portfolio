@@ -79,7 +79,7 @@ export default function ScrollRobot() {
               : "Resume butterfly flight"
       }
       onClick={handleClick}
-      className={`fixed bottom-4 right-4 z-[70] flex h-14 w-14 items-center justify-center rounded-full border-0 bg-transparent p-2 text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${flightClass}`}
+      className={`fixed bottom-4 right-4 z-[70] hidden h-14 w-14 items-center justify-center rounded-full border-0 md:landscape:flex bg-transparent p-2 text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${flightClass}`}
     >
       {hasBubble && (
         <span

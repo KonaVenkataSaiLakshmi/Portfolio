@@ -79,10 +79,10 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 w-full z-[200] transition-all duration-500 ease-in-out border-b ${
+        className={`fixed top-0 left-0 w-full z-[200] transition-[padding,background-color] duration-500 ease-in-out border-b ${
           isScrolled
-            ? 'py-3 bg-black/90 backdrop-blur-lg border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
-            : 'py-6 bg-black/75 backdrop-blur-lg border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.35)]'
+            ? 'py-3 bg-black/95 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+            : 'py-6 bg-black/90 border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.35)]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-12">

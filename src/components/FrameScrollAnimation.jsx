@@ -1,11 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion as Motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { drawCroppedFrame } from "../utils/drawCroppedFrame";
+import { createFrameSequence } from "../utils/frameSequence";
+
+const frameUrl = (index) =>
+  new URL(`../assets/image2/ezgif-frame-${String(index + 1).padStart(3, "0")}.jpg`, import.meta.url).href;
 
 const FrameScrollAnimation = ({ frameCount = 240 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const renderRef = useRef(null);
-  const images = useRef([]);
   const [firstFrameReady, setFirstFrameReady] = useState(false);
   const [frameLoadFailed, setFrameLoadFailed] = useState(false);
 
@@ -32,123 +35,48 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
   const scale = useTransform(smoothProgress, [0, 0.8, 0.95], [1, 1.05, 1.2]);
   const z = useTransform(smoothProgress, [0, 1], [0, 100]);
 
-  // Preloading Logic
-  useEffect(() => {
-    let settledCount = 0;
-    let successfulCount = 0;
-    let remainingFramesStarted = false;
-
-    images.current = Array.from({ length: frameCount }, () => new Image());
-
-    const loadFrame = (index) => {
-      const img = images.current[index];
-      const frameNumber = String(index + 1).padStart(3, "0");
-
-      img.fetchPriority = index === 0 ? "high" : "low";
-      img.onload = () => {
-        settledCount += 1;
-        successfulCount += 1;
-        setFirstFrameReady(true);
-        renderRef.current?.();
-        if (index === 0) loadRemainingFrames();
-      };
-
-      img.onerror = () => {
-        settledCount += 1;
-        if (index === 0) loadRemainingFrames();
-        if (settledCount === frameCount && successfulCount === 0) {
-          setFrameLoadFailed(true);
-        }
-      };
-
-      img.src = new URL(`../assets/image2/ezgif-frame-${frameNumber}.jpg`, import.meta.url).href;
-    };
-
-    const loadRemainingFrames = () => {
-      if (remainingFramesStarted) return;
-      remainingFramesStarted = true;
-      for (let index = 1; index < frameCount; index += 1) loadFrame(index);
-    };
-
-    loadFrame(0);
-
-    return () => {
-      images.current.forEach((img) => {
-        img.onload = null;
-        img.onerror = null;
-      });
-    };
-  }, [frameCount]);
-
-  // Canvas Rendering
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const ctx = canvas?.getContext("2d");
+    if (!ctx) return undefined;
 
-    const render = () => {
-      if (!canvasRef.current || !images.current.length) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const frameIndexValue = Math.max(0, Math.min(Math.round(frameIndex.get()), frameCount - 1));
-      let img = images.current[frameIndexValue];
-      const isDrawable = (candidate) => candidate?.complete && candidate.naturalWidth > 0;
-
-      if (!isDrawable(img)) {
-        let closestDistance = Number.POSITIVE_INFINITY;
-        images.current.forEach((candidate, candidateIndex) => {
-          const distance = Math.abs(candidateIndex - frameIndexValue);
-          if (isDrawable(candidate) && distance < closestDistance) {
-            img = candidate;
-            closestDistance = distance;
-          }
-        });
-      }
-
-      if (!isDrawable(img)) return;
-
-      const canvasAspect = canvas.width / canvas.height;
-      const imgAspect = img.width / img.height;
-      let drawWidth, drawHeight, offsetX, offsetY;
-
-      if (canvasAspect > imgAspect) {
-        drawWidth = canvas.width;
-        drawHeight = canvas.width / imgAspect;
-        offsetX = 0;
-        offsetY = (canvas.height - drawHeight) / 2;
-      } else {
-        drawHeight = canvas.height;
-        drawWidth = canvas.height * imgAspect;
-        offsetX = (canvas.width - drawWidth) / 2;
-        offsetY = 0;
-      }
-
-      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-    };
+    const sequence = createFrameSequence({
+      count: frameCount,
+      urlFor: frameUrl,
+      draw: (picture) => {
+        const ratio = Math.max(canvas.width / picture.width, canvas.height / picture.height);
+        const width = picture.width * ratio;
+        const height = picture.height * ratio;
+        drawCroppedFrame(ctx, picture, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+        setFirstFrameReady(true);
+      },
+      onError: () => setFrameLoadFailed(true),
+    });
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      render();
+      sequence.redraw();
     };
-
-    renderRef.current = render;
-    window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
-    const unsubscribe = frameIndex.on("change", render);
+    // Let the hero frames download first.
+    const startTimer = window.setTimeout(sequence.start, 2500);
+    window.addEventListener("scroll", sequence.start, { once: true, passive: true });
+    const unsubscribe = frameIndex.on("change", sequence.show);
 
     return () => {
+      window.clearTimeout(startTimer);
+      window.removeEventListener("scroll", sequence.start);
       window.removeEventListener("resize", resizeCanvas);
       unsubscribe();
-      renderRef.current = null;
+      sequence.destroy();
     };
   }, [frameCount, frameIndex]);
 
   // Final Scene Transitions
   const opacity = useTransform(smoothProgress, [0.85, 0.95], [1, 0]);
-  const blur = useTransform(smoothProgress, [0.85, 0.95], ["blur(0px)", "blur(20px)"]);
 
   const textOverlayOpacity = useTransform(smoothProgress, [0.1, 0.3, 0.7, 0.9], [0, 1, 1, 0]);
 
@@ -185,7 +113,6 @@ const FrameScrollAnimation = ({ frameCount = 240 }) => {
              scale,
              z,
              opacity,
-             filter: blur,
              transformStyle: "preserve-3d"
            }}
            className="relative w-full h-full overflow-hidden"

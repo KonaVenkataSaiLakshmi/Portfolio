@@ -1,14 +1,30 @@
 import React from "react";
-import { FiBookOpen, FiCode, FiCpu, FiDownload, FiShare2 } from "react-icons/fi";
-import * as SiIcons from "react-icons/si";
+import {
+  FiActivity,
+  FiBarChart2,
+  FiBookOpen,
+  FiCode,
+  FiCpu,
+  FiDownload,
+  FiMessageSquare,
+  FiSearch,
+  FiShare2,
+} from "react-icons/fi";
+import {
+  SiApachekafka,
+  SiDatabricks,
+  SiDocker,
+  SiKubernetes,
+  SiLangchain,
+  SiLanggraph,
+  SiOpentelemetry,
+  SiPython,
+  SiRedis,
+  SiSpring,
+} from "react-icons/si";
+import { FaJava } from "react-icons/fa6";
+import { VscAzure } from "react-icons/vsc";
 import ArtGallery from "./ArtGallery";
-
-/** Safe resolver for SiIcons; returns FiCode fallback if the requested icon isn't available. */
-function getSiIcon(iconName, size = 24, className = "") {
-  const Icon = SiIcons[iconName];
-  if (Icon) return <Icon size={size} className={className} />;
-  return <FiCode size={size} className={className} />;
-}
 
 export default function About() {
   const Aboutdata = [
@@ -35,26 +51,30 @@ export default function About() {
   ];
 
   const Tools = [
-    { icon: <FiCpu size={24} />, title: "Agentic AI" },
-    { icon: getSiIcon("SiLangchain", 24), title: "LangChain" },
-    { icon: getSiIcon("SiLanggraph", 24), title: "LangGraph" },
-    { icon: getSiIcon("SiJava", 24), title: "Java" },
-    { icon: getSiIcon("SiPython", 24), title: "Python" },
-    { icon: getSiIcon("SiSpring", 24), title: "Spring Boot" },
-    { icon: getSiIcon("SiApachekafka", 24), title: "Apache Kafka" },
-    { icon: getSiIcon("SiDatabricks", 24), title: "Databricks" },
-    { icon: getSiIcon("SiMicrosoftazure", 24), title: "Microsoft Azure" },
-    { icon: getSiIcon("SiKubernetes", 24), title: "Kubernetes" },
-    { icon: getSiIcon("SiRedis", 24), title: "Redis" },
-    { icon: getSiIcon("SiDocker", 24), title: "Docker" },
-    { icon: getSiIcon("SiOpenTelemetry", 24), title: "OpenTelemetry" },
-    { icon: <FiShare2 size={24} />, title: "Distributed Systems" },
+    { icon: <FiCpu size={20} />, title: "Agentic AI" },
+    { icon: <FiMessageSquare size={20} />, title: "LLMs" },
+    { icon: <SiLangchain size={20} />, title: "LangChain" },
+    { icon: <SiLanggraph size={20} />, title: "LangGraph" },
+    { icon: <FiSearch size={20} />, title: "LangSmith" },
+    { icon: <FiActivity size={20} />, title: "Arize Phoenix" },
+    { icon: <FiBarChart2 size={20} />, title: "Statistical Modeling" },
+    { icon: <FaJava size={20} />, title: "Java" },
+    { icon: <SiPython size={20} />, title: "Python" },
+    { icon: <SiSpring size={20} />, title: "Spring Boot" },
+    { icon: <SiApachekafka size={20} />, title: "Apache Kafka" },
+    { icon: <SiDatabricks size={20} />, title: "Databricks" },
+    { icon: <VscAzure size={20} />, title: "Microsoft Azure" },
+    { icon: <SiKubernetes size={20} />, title: "Kubernetes" },
+    { icon: <SiRedis size={20} />, title: "Redis" },
+    { icon: <SiDocker size={20} />, title: "Docker" },
+    { icon: <SiOpentelemetry size={20} />, title: "OpenTelemetry" },
+    { icon: <FiShare2 size={20} />, title: "Distributed Systems" },
   ];
 
   return (
     <div
       id="about"
-      className="relative w-full scroll-mt-24 bg-[#020202] overflow-hidden flex items-center justify-end font-sans tracking-wide px-6 py-8 md:px-12 md:py-10"
+      className="relative w-full scroll-mt-24 bg-[#020202] overflow-hidden flex items-center justify-end font-sans px-6 py-16 md:px-12 md:py-24"
     >
       {/* --- BG EFFECTS --- */}
       <div
@@ -101,7 +121,7 @@ export default function About() {
 
           {/* Bio Paragraph */}
           <div className="robotic-section">
-            <p className="text-gray-400 text-sm md:text-md lg:text-xl font-light leading-relaxed max-w-2xl">
+            <p className="max-w-[65ch] text-base leading-relaxed text-gray-300 lg:text-lg">
               <span className="text-white font-medium">Senior Software Engineer</span> with 6 years of experience
               building enterprise platforms across IBM and AT&T. Since February 2023, I have applied{" "}
               <span className="text-white font-medium">Generative AI and agentic patterns</span> to production-oriented
@@ -110,52 +130,18 @@ export default function About() {
               <span className="text-white font-medium">Java, Python, distributed systems, Kafka, Databricks, and Azure</span>{" "}
               to modernize complex platforms with security, reliability, and measurable outcomes in mind.
             </p>
-            <p className="mt-4 text-gray-400 text-sm md:text-md lg:text-xl font-light leading-relaxed max-w-2xl">
+            <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-gray-300 lg:text-lg">
               I am also a <span className="text-white font-medium">tech blogger</span>, writing about AI and software on
               Medium. Away from the keyboard, I <span className="text-white font-medium">paint and sketch</span>.
             </p>
           </div>
 
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {Aboutdata.map((item) => (
-              <div
-                key={item.title}
-                className="group p-6 bg-white/5 border border-white/10 hover:border-blue-500/40 transition-all duration-300 rounded-xl"
-              >
-                <div className="text-blue-500 mb-4 opacity-70 group-hover:opacity-100 transition-opacity">{item.icon}</div>
-                <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-1">{item.title}</h4>
-                <p className="text-gray-500 text-[11px] leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Tech Dock */}
-          <div className="space-y-4">
-            <h4 className="text-[10px] font-mono text-gray-500 tracking-[0.3em] uppercase">Engineering & AI Toolkit</h4>
-            <div className="flex flex-wrap gap-5">
-              {Tools.map((tool) => (
-                <div
-                  key={tool.title}
-                  className="group relative p-4 bg-black/50 border border-white/5 hover:border-blue-500/50 transition-all rounded-xl flex items-center justify-center cursor-help"
-                >
-                  <div className="text-gray-500 group-hover:text-blue-400 transition-colors">{tool.icon}</div>
-                  <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[9px] font-mono py-1.5 px-3 rounded-md opacity-0 group-hover:opacity-100 transition-all pointer-events-none z-[70] whitespace-nowrap shadow-xl">
-                    {tool.title}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <ArtGallery />
-
           {/* CTA */}
-          <div className="pt-2">
+          <div>
             <a
               href={encodeURI(`${import.meta.env.BASE_URL}/Kona Venkata Sai Lakshmi Resume.pdf`)}
               aria-label="Download resume"
-              className="inline-flex items-center space-x-6 px-12 py-4 bg-blue-600 text-white font-bold text-xs uppercase tracking-widest hover:bg-blue-700 transition-all duration-300 rounded-full shadow-lg shadow-blue-900/20"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white font-bold text-xs uppercase tracking-widest hover:bg-blue-700 transition-all duration-300 rounded-full shadow-lg shadow-blue-900/20"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -163,6 +149,38 @@ export default function About() {
               <FiDownload size={16} />
             </a>
           </div>
+
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {Aboutdata.map((item) => (
+              <div
+                key={item.title}
+                className="group p-6 bg-white/5 border border-white/10 hover:border-blue-500/40 transition-all duration-300 rounded-xl"
+              >
+                <div className="mb-4 text-blue-400">{item.icon}</div>
+                <h4 className="mb-1 text-base font-bold text-white">{item.title}</h4>
+                <p className="text-sm leading-relaxed text-gray-400">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Tech Dock */}
+          <div className="space-y-4">
+            <h4 className="text-lg font-bold text-white">Engineering & AI Toolkit</h4>
+            <ul className="flex flex-wrap gap-2.5">
+              {Tools.map((tool) => (
+                <li
+                  key={tool.title}
+                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-gray-200"
+                >
+                  <span className="text-blue-400" aria-hidden="true">{tool.icon}</span>
+                  {tool.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ArtGallery />
         </div>
       </div>
     </div>
