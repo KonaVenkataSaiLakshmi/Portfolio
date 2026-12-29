@@ -41,10 +41,11 @@ export default function Navbar() {
 
       if (sectionEntries.length === 0) return;
 
-      const scrollPos = window.scrollY + NAV_OFFSET;
+      // Measure on screen: offsetTop is 0 for Contact, which GSAP wraps in a pin spacer.
+      const isPast = (entry) => entry.el.getBoundingClientRect().top <= NAV_OFFSET;
 
       // Before the first section, stay on Home
-      if (scrollPos < sectionEntries[0].el.offsetTop) {
+      if (!isPast(sectionEntries[0])) {
         setActiveLink('Home');
         return;
       }
@@ -52,7 +53,7 @@ export default function Navbar() {
       // Find the last section whose top has been scrolled past
       let current = sectionEntries[0];
       for (const entry of sectionEntries) {
-        if (entry.el.offsetTop <= scrollPos) {
+        if (isPast(entry)) {
           current = entry;
         }
       }

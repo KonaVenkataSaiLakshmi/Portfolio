@@ -45,11 +45,6 @@ export default function Services() {
       ref={containerRef}
       className="relative px-6 py-16 md:py-24 md:px-12 lg:px-24 bg-[#000] text-white overflow-hidden scroll-mt-24"
     >
-      {/* Background Subtle Grid */}
-      <div className="absolute inset-0 z-0 opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)', backgroundSize: '60px 60px' }}></div>
-      {/* Noise Texture */}
-      <div className="absolute inset-0 z-0 opacity-10 pointer-events-none mix-blend-overlay" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }}></div>
-
       {/* Header */}
       <div ref={headerRef} className="max-w-7xl mx-auto text-center mb-10 md:mb-12 relative z-10">
         <h2 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-4">
